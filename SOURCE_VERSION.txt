@@ -1,0 +1,4 @@
+Football Edge Android 1.10.0
+Version code: 200
+Package: it.luca3193.footballedge
+Source: Android 1.9.0 project, updated in sync with iOS PWA 1.10.0.

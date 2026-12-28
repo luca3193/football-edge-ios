@@ -1,0 +1,3 @@
+La firma stabile è già configurata nei GitHub Repository Secrets del progetto.
+Non ricreare la chiave e non modificare i quattro Secrets.
+Non caricare in GitHub keystore, pacchetti di firma o valori dei Secrets.
