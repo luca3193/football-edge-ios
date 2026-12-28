@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Football Edge 1.10.4",
+  "name": "Football Edge 1.10.5",
   "short_name": "Football Edge",
-  "description": "Football Edge 1.10.4 by luca3193 - analisi delle partite, probabilità e sistemi",
+  "description": "Football Edge 1.10.5 by luca3193 - analisi delle partite, probabilità e sistemi",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

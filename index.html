@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Football Edge 1.10.4</title><meta name="theme-color" content="#0b1020"><meta name="apple-mobile-web-app-title" content="Football Edge"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Football Edge 1.10.5</title><meta name="theme-color" content="#0b1020"><meta name="apple-mobile-web-app-title" content="Football Edge"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#131c31;--panel2:#192641;--line:#263653;--txt:#edf3ff;--muted:#9aabc7;--green:#39d98a;--amber:#f4bd50;--red:#ff7373;--blue:#77a9ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17284a 0,transparent 42%),var(--bg);color:var(--txt);font:13px/1.42 Segoe UI,Arial,sans-serif}.wrap{max-width:1500px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#39d98a,#367bff);display:grid;place-items:center;font-size:25px;color:#071321}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:700}.brand h1{margin:0;font-size:22px;letter-spacing:1px}.sub,.note,.small{color:var(--muted);font-size:12px}.pill{border:1px solid #285a49;color:var(--green);padding:6px 11px;border-radius:30px;font-size:11px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.panel,.metric{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:13px;padding:12px}.metric .label{color:var(--muted);font-size:12px}.metric .num{font-size:23px;font-weight:700;margin-top:4px}.metric .hint{color:var(--muted);font-size:11px}.section{margin-top:15px}.section h2{font-size:15px;margin:0 0 9px}.toolbar,.settings{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.btn{border:1px solid #365078;background:#1a2a47;color:var(--txt);padding:7px 10px;border-radius:9px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}.btn:hover{border-color:var(--blue)}.btn.primary{background:#1d6b50;border-color:#23875f}.btn:disabled{opacity:.5;cursor:wait}.field{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:11px}.field input,.field select{background:#0c1425;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px;min-width:120px}.status{margin-top:9px;color:var(--green);font-size:12px;min-height:18px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}table{border-collapse:collapse;width:100%;min-width:850px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:11px}th{color:var(--muted);font-weight:600;background:#111b30;position:sticky;top:0}tr:last-child td{border-bottom:0}.tag{padding:4px 7px;border-radius:6px;background:#153b30;color:var(--green);font-weight:700;white-space:nowrap}.tag.warn{background:#40341d;color:var(--amber)}.tag.bad{background:#40252b;color:var(--red)}.empty{text-align:center;padding:30px;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.foot{margin:18px 0;color:#7f91ae;font-size:11px}.file{display:none}.check{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:12px}.source{display:inline-block;padding:3px 6px;border:1px solid var(--line);border-radius:5px;margin:2px}.marketgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sliphead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.slip-total{display:flex;gap:18px;flex-wrap:wrap;background:#101a2d;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.slip-total b{font-size:18px;color:var(--green)}.tag.out{background:#40252b;color:var(--red)}.tag.wait{background:#40341d;color:var(--amber)}.reason{color:var(--muted);font-size:11px}.statdrop{min-width:170px}.statdrop summary{cursor:pointer;color:var(--blue);font-size:11px;list-style-position:inside;white-space:nowrap}.statdrop[open]{min-width:240px}.statdrop .statcontent{padding:7px;margin-top:5px;background:#0c1425;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:11px;line-height:1.55}.statteam{display:grid;gap:3px;padding:4px 0;color:var(--muted);font-size:11px}.statteam b{color:var(--txt)}.statmuted{color:var(--amber)}.stat-divider{border-top:1px solid var(--line);margin:7px 0}.statrows{display:grid;gap:7px}.statline{display:flex;justify-content:space-between;align-items:center;gap:14px}.statline span{color:var(--muted)}.statline b{color:var(--txt);white-space:nowrap}.market-panel{padding-top:11px;padding-bottom:11px}.market-panel .section-collapse-content{padding-top:10px}.print-note{color:#555;font-size:12px}.marketgrid label{display:flex;gap:7px;align-items:center;background:#101a2d;border:1px solid var(--line);padding:8px;border-radius:8px;font-size:12px;color:var(--muted)}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.wrap{padding:13px}.top{align-items:flex-start;flex-direction:column}.marketgrid{grid-template-columns:repeat(2,1fr)}}
 .section-collapse>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;user-select:none;min-height:26px}.section-collapse>summary::-webkit-details-marker{display:none}.section-collapse>summary h2{margin:0!important;font-size:15px}.section-collapse>summary:after{content:"+";display:inline-block;color:var(--blue);font-family:Arial,sans-serif;font-size:17px;font-weight:700;line-height:1;margin-left:4px}.section-collapse[open]>summary:after{content:"-"}.collapse-label{margin-left:auto;color:var(--blue);font-size:11px;font-weight:600;white-space:nowrap}.section-collapse-content{padding-top:12px}.calendar-panel{padding-top:11px;padding-bottom:11px}.results-group-heading{display:flex;align-items:baseline;gap:12px;margin:12px 0 7px;font-size:13px}.results-group-heading span{color:var(--muted);font-size:11px}.out-filter-collapse{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0e1728}.out-filter-collapse>summary h2{font-size:13px!important}.out-filter-collapse .section-collapse-content{padding-top:10px}.search-controls{padding:10px 0 2px}.calendar-panel>.status{margin-top:8px;margin-bottom:8px}.calendar-panel>.section-collapse{border-top:1px solid var(--line);padding-top:9px}.results-group-heading+.tablewrap table{min-width:1180px}.out-filter-collapse .tablewrap table{min-width:1180px}
@@ -363,7 +363,7 @@ body{background:radial-gradient(ellipse at 8% -10%,rgba(51,125,94,.28),transpare
 .notice{background:rgba(31,66,73,.55);border:1px solid rgba(91,151,143,.28);border-radius:12px;padding:12px;color:#d4e5e2}
 .out-filter-collapse,.intelligence-collapse{background:rgba(9,27,40,.75);border:1px solid #254957;border-radius:13px;padding:12px}
 .intelligence-collapse{margin-top:14px}.intelligence-collapse>summary h2{color:#9fe8c0}
-.view-mode-btn{width:auto;min-width:52px;padding:0 10px;font-size:12px;font-weight:850;letter-spacing:.04em;align-items:center;justify-content:center}.view-mode-btn:not([hidden]){display:inline-flex!important}
+.view-mode-btn{width:auto;min-width:52px;padding:0 10px;font-size:12px;font-weight:850;letter-spacing:.04em;align-items:center;justify-content:center}.view-mode-btn{display:inline-flex!important;min-width:54px;height:40px;padding:0 12px;border:1px solid var(--green);border-radius:11px;background:rgba(57,217,138,.12);color:var(--green);font-size:12px;font-weight:900;letter-spacing:.04em;align-items:center;justify-content:center;flex:0 0 auto}.view-mode-btn[hidden]{display:none!important}
 .install-help-backdrop{position:fixed;inset:0;z-index:10002;background:rgba(2,10,17,.78);display:grid;place-items:center;padding:18px;backdrop-filter:blur(5px)}
 .install-help-backdrop[hidden]{display:none}
 .install-help-card{width:min(430px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 22px 65px rgba(0,0,0,.38)}
@@ -393,7 +393,7 @@ body{background:radial-gradient(ellipse at 8% -10%,rgba(51,125,94,.28),transpare
 .weekly-inline-details{margin-top:9px;padding-top:8px;border-top:1px solid rgba(140,180,180,.25)}.weekly-inline-details summary{cursor:pointer;font-weight:700;color:var(--green)}.weekly-inline-details ol{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}.weekly-inline-details li{font-size:12px;color:var(--txt)}
 
 </style></head><body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo"><img src="logo.png" alt="Football Edge"></div><div><h1>FOOTBALL EDGE</h1><div class="sub">by luca3193</div></div></div><div class="top-actions"><button class="icon-btn view-mode-btn" id="toggleViewMode" type="button" aria-label="Passa alla vista desktop" title="Passa alla vista desktop" aria-pressed="false" hidden>PC</button><button class="icon-btn" id="openSettings" type="button" aria-label="Impostazioni" title="Impostazioni">⚙</button></div></header>
+<header class="top"><div class="brand"><div class="logo"><img src="logo.png" alt="Football Edge"></div><div><h1>FOOTBALL EDGE</h1><div class="sub">by luca3193</div></div></div><div class="top-actions"><button class="icon-btn view-mode-btn" id="toggleViewMode" type="button" aria-label="Passa alla vista desktop" title="Passa alla vista desktop" aria-pressed="false" style="display:inline-flex">PC</button><button class="icon-btn" id="openSettings" type="button" aria-label="Impostazioni" title="Impostazioni">⚙</button></div></header>
 <div class="install-banner" id="installBanner" hidden><div class="install-banner-copy"><strong>Installa Football Edge</strong><span id="installBannerText">Aggiungilo alla schermata Home per aprirlo come un'app.</span></div><button class="btn primary" id="installHelpButton" type="button">Come installare</button><button class="install-dismiss" id="dismissInstallBanner" type="button" aria-label="Chiudi">×</button></div>
 <div class="install-help-backdrop" id="installHelpOverlay" hidden><section class="install-help-card" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle"><div class="modal-head"><h2 id="installHelpTitle">Aggiungi Football Edge alla Home</h2><button class="icon-btn" id="closeInstallHelp" type="button" aria-label="Chiudi">×</button></div><p>Su iPhone e iPad l'installazione si completa dal menu Condividi di Safari. Non serve l'App Store.</p><ol class="install-help-steps"><li><span>In Safari tocca <b>Condividi</b> <span class="install-share-symbol" aria-label="Condividi">□↑</span> nella barra del browser.</span></li><li><span>Nel menu scorri e seleziona <b>Aggiungi alla schermata Home</b>.</span></li><li><span>Controlla il nome <b>Football Edge</b> e premi <b>Aggiungi</b>. Se compare l'opzione <b>Apri come app</b>, lasciala attiva.</span></li></ol><div class="install-help-note">Dopo l'aggiunta troverai l'icona insieme alle altre app. Aprendola da lì, il promemoria non verrà più mostrato.</div><div class="toolbar" style="justify-content:flex-end;margin-top:14px"><button class="btn primary" id="closeInstallHelpDone" type="button">Ho capito</button></div></section></div>
 <nav class="page-tabs" aria-label="Sezioni principali">
@@ -464,7 +464,7 @@ body{background:radial-gradient(ellipse at 8% -10%,rgba(51,125,94,.28),transpare
 
  <div class="settings-section"><h3>Promemoria bankroll</h3><label class="check"><input type="checkbox" id="dailyReminderEnabled"> Ricordami ogni giorno di controllare la proposta giornaliera</label><label class="field" style="margin-top:8px">Orario preferito<input id="dailyReminderTime" type="time" value="18:00"></label><p class="note">Avviso neutro per ricordarti di aprire l'app e aggiornare i dati: non garantisce che ci siano selezioni e non avvia né piazza giocate. Su Android può arrivare anche ad app chiusa. Su iPhone/PWA viene verificato quando riapri Football Edge; per notifiche iOS in background servirebbe un servizio push dedicato.</p><div class="notice" id="dailyReminderStatus">Promemoria disattivato.</div></div>
  <div class="settings-section"><h3>Memoria e archivio</h3><div class="toolbar"><button class="btn" id="exportBackup" type="button">Esporta backup</button><button class="btn" id="importBackupButton" type="button">Importa backup</button><input id="backupFile" class="file" type="file" accept="application/json,.json"></div><p class="note">Il backup contiene impostazioni, schedine seguite, storico delle giocate e bankroll. Non include i dataset scaricati: dopo il ripristino potrai scaricarli di nuovo.</p><div class="toolbar"><button class="btn" id="clearCache" type="button">Pulisci cache e dati scaricati</button><button class="btn" id="clearAllData" type="button">Cancella anche storico e bankroll</button></div><p class="note">La pulizia cache mantiene schedine seguite, storico giocate e bankroll. La cancellazione completa elimina anche questi dati; esporta prima un backup.</p></div>
- <div class="small" style="margin-top:12px">Football Edge 1.10.4 · by luca3193</div>
+ <div class="small" style="margin-top:12px">Football Edge 1.10.5 · by luca3193</div>
  </div></div>
 <div class="progress-backdrop" id="loadingOverlay" hidden><div class="progress-card"><strong id="loadingTitle">Preparazione…</strong><div class="progress-track"><div class="progress-fill" id="loadingFill"></div></div><div class="small" id="loadingDetail">Elaborazione dati</div></div></div>
 <script>
@@ -1145,7 +1145,7 @@ function updateViewModeButton(){
  button.setAttribute('aria-pressed',String(desktop));
 }
 function configureDesktopLayoutOption(){
- const visible=isAppleMobileDevice()&&!window.FootballEdgeNative;
+ const visible=!window.FootballEdgeNative;
  const panel=$('desktopLayoutSettings'),quick=$('toggleViewMode');
  if(panel)panel.hidden=!visible;
  if(quick)quick.hidden=!visible;
@@ -1414,21 +1414,17 @@ $('export').onclick=()=>{if(!lastRows.length)return alert('Nessun risultato da e
  try{if(sessionStorage.getItem('feInstallDismissed')==='1'&&!standalone())banner.hidden=true;}catch(e){}
 })();
 
-// Fix robusto 1.10.4: il selettore PC/MOB resta visibile su Safari iPhone/iPad anche se
-// l'inizializzazione delle altre schermate viene interrotta da un errore non correlato.
-(function ensureIosViewToggle(){
+// 1.10.5: il selettore PC/MOB è sempre disponibile nella versione web/PWA.
+// Non usare lo User-Agent: Safari può presentarsi in modalità desktop e nascondere il controllo.
+(function ensureWebViewModeToggle(){
   const button=document.getElementById('toggleViewMode');
-  if(!button)return;
-  const appleMobile=/iPhone|iPad|iPod/i.test(navigator.userAgent||'') ||
-    (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(!appleMobile || window.FootballEdgeNative)return;
+  if(!button) return;
+  if(window.FootballEdgeNative){ button.hidden=true; return; }
   button.hidden=false;
   button.style.display='inline-flex';
-  const readDesktop=()=>{
-    try { const stored=localStorage.getItem('feDesktopViewMode'); if(stored==='desktop') return true; if(stored==='mobile') return false; } catch(_) {}
-    try { return !!preferences.desktopLayout; } catch(_) { return document.documentElement.classList.contains('desktop-site-view'); }
-  };
-  const paint=desktop=>{
+  const isDesktop=()=>document.documentElement.classList.contains('desktop-site-view');
+  const paint=()=>{
+    const desktop=isDesktop();
     button.textContent=desktop?'MOB':'PC';
     button.title=desktop?'Torna alla vista mobile':'Passa alla vista desktop';
     button.setAttribute('aria-label',button.title);
@@ -1437,26 +1433,23 @@ $('export').onclick=()=>{if(!lastRows.length)return alert('Nessun risultato da e
     button.style.display='inline-flex';
   };
   const apply=desktop=>{
-    try {
-      if(typeof applyDesktopLayout==='function') applyDesktopLayout(desktop,true);
-      else {
-        const meta=document.querySelector('meta[name="viewport"]');
-        if(meta)meta.setAttribute('content',desktop?'width=980,viewport-fit=cover,user-scalable=yes':'width=device-width,initial-scale=1,viewport-fit=cover');
-        document.documentElement.classList.toggle('desktop-site-view',desktop);
-        try { preferences.desktopLayout=desktop; } catch(_) {}
-      }
-    } catch(_) {
+    if(typeof applyDesktopLayout==='function') applyDesktopLayout(desktop,true);
+    else {
       const meta=document.querySelector('meta[name="viewport"]');
-      if(meta)meta.setAttribute('content',desktop?'width=980,viewport-fit=cover,user-scalable=yes':'width=device-width,initial-scale=1,viewport-fit=cover');
+      if(meta) meta.setAttribute('content',desktop?'width=980,viewport-fit=cover,user-scalable=yes':'width=device-width,initial-scale=1,viewport-fit=cover');
       document.documentElement.classList.toggle('desktop-site-view',desktop);
+      try{localStorage.setItem('feDesktopViewMode',desktop?'desktop':'mobile');}catch(_){}
     }
-    try { localStorage.setItem('feDesktopViewMode',desktop?'desktop':'mobile'); } catch(_) {}
-    paint(desktop);
+    paint();
   };
-  // Ripristina la scelta memorizzata. Se la vecchia impostazione dell'app è già presente, la rispetta.
-  const initial=readDesktop();
-  if(initial)apply(true); else paint(false);
-  button.onclick=()=>apply(!readDesktop());
+  // Sincronizza con le preferenze già caricate dall'app e dalla versione precedente.
+  try {
+    const saved=localStorage.getItem('feDesktopViewMode');
+    if(saved==='desktop' && !isDesktop()) apply(true);
+    else if(saved==='mobile' && isDesktop()) apply(false);
+  } catch(_) {}
+  paint();
+  button.onclick=()=>apply(!isDesktop());
 })();
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -1468,7 +1461,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
   const updateRegistration = async () => {
     try {
-      const registration = await navigator.serviceWorker.register('./sw.js?v=1.10.4', {updateViaCache:'none'});
+      const registration = await navigator.serviceWorker.register('./sw.js?v=1.10.5', {updateViaCache:'none'});
       await registration.update();
     } catch (_) {}
   };
