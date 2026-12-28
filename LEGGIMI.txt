@@ -1,4 +1,10 @@
-Football Edge iOS/PWA 1.10.1
+Football Edge iOS/PWA 1.10.2
+
 Pubblicare il contenuto di questo archivio nella radice del repository GitHub Pages già utilizzato.
-L’aggiornamento usa un Service Worker aggiornato e un controllo rete per le pagine HTML.
-La vista desktop su iPhone si attiva da Impostazioni > Visualizzazione su iPhone e iPad.
+
+Novità 1.10.2:
+- Modulo Suggerimenti e contatti tramite Formspree: invio senza account GitHub; nome ed email facoltativi.
+- Spiegazione del limite settimanale del Bankroll tramite pulsante (?).
+- Service Worker e manifest aggiornati alla versione 1.10.2 per rinnovare la cache.
+
+Il modulo invia i dati a Formspree. L'endpoint è pubblico nel codice client e non contiene credenziali private. Non inviare dati sensibili.
