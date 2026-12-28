@@ -1,15 +1,15 @@
-Football Edge iOS/PWA 1.10.3
+Football Edge iOS/PWA 1.10.4
 
 Pubblicazione su GitHub Pages
 - Carica il contenuto di questo archivio nella radice del repository football-edge-ios.
 - Esegui Commit su main. Non serve creare tag o Release.
 - Mantieni attivo GitHub Pages su main / (root).
 
-Novità 1.10.3:
+Novità 1.10.4:
 - Promemoria di installazione più chiaro per Safari su iPhone e iPad, con guida illustrata tramite pannello.
 - Pulsante rapido nell'intestazione per alternare vista mobile e vista desktop larga.
 - La preferenza della vista resta salvata localmente.
-- Service Worker e manifest aggiornati alla versione 1.10.3 per rinnovare la cache.
+- Service Worker e manifest aggiornati alla versione 1.10.4 per rinnovare la cache.
 
 Installazione iPhone/iPad:
 - Apri il sito da Safari.
@@ -19,3 +19,9 @@ Installazione iPhone/iPad:
 Note:
 - Safari non consente a un sito di aprire autonomamente il menu nativo di installazione.
 - Il pulsante PC/MOB cambia la larghezza di visualizzazione del sito; non modifica lo User-Agent di Safari.
+
+Correzione 1.10.4:
+- Reso persistente e visibile il selettore PC/MOB in alto a destra su iPhone e iPad Safari.
+- Il pulsante alterna la larghezza della pagina fra layout mobile e desktop (980 px).
+- La preferenza PC/MOB viene conservata anche dopo la chiusura e la riapertura del sito.
+- Inizializzazione indipendente dal resto della schermata per evitare che un errore di un'altra sezione nasconda il pulsante.
