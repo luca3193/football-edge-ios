@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Football Edge 1.9.0</title><meta name="theme-color" content="#0b1020"><meta name="apple-mobile-web-app-title" content="Football Edge"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131c31;--panel2:#192641;--line:#263653;--txt:#edf3ff;--muted:#9aabc7;--green:#39d98a;--amber:#f4bd50;--red:#ff7373;--blue:#77a9ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17284a 0,transparent 42%),var(--bg);color:var(--txt);font:13px/1.42 Segoe UI,Arial,sans-serif}.wrap{max-width:1500px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#39d98a,#367bff);display:grid;place-items:center;font-size:25px;color:#071321}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:700}.brand h1{margin:0;font-size:22px;letter-spacing:1px}.sub,.note,.small{color:var(--muted);font-size:12px}.pill{border:1px solid #285a49;color:var(--green);padding:6px 11px;border-radius:30px;font-size:11px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.panel,.metric{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:13px;padding:12px}.metric .label{color:var(--muted);font-size:12px}.metric .num{font-size:23px;font-weight:700;margin-top:4px}.metric .hint{color:var(--muted);font-size:11px}.section{margin-top:15px}.section h2{font-size:15px;margin:0 0 9px}.toolbar,.settings{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.btn{border:1px solid #365078;background:#1a2a47;color:var(--txt);padding:7px 10px;border-radius:9px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}.btn:hover{border-color:var(--blue)}.btn.primary{background:#1d6b50;border-color:#23875f}.btn:disabled{opacity:.5;cursor:wait}.field{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:11px}.field input,.field select{background:#0c1425;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px;min-width:120px}.status{margin-top:9px;color:var(--green);font-size:12px;min-height:18px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}table{border-collapse:collapse;width:100%;min-width:850px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:11px}th{color:var(--muted);font-weight:600;background:#111b30;position:sticky;top:0}tr:last-child td{border-bottom:0}.tag{padding:4px 7px;border-radius:6px;background:#153b30;color:var(--green);font-weight:700;white-space:nowrap}.tag.warn{background:#40341d;color:var(--amber)}.tag.bad{background:#40252b;color:var(--red)}.empty{text-align:center;padding:30px;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.foot{margin:18px 0;color:#7f91ae;font-size:11px}.file{display:none}.check{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:12px}.source{display:inline-block;padding:3px 6px;border:1px solid var(--line);border-radius:5px;margin:2px}.marketgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sliphead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.slip-total{display:flex;gap:18px;flex-wrap:wrap;background:#101a2d;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.slip-total b{font-size:18px;color:var(--green)}.tag.out{background:#40252b;color:var(--red)}.tag.wait{background:#40341d;color:var(--amber)}.reason{color:var(--muted);font-size:11px}.statdrop{min-width:170px}.statdrop summary{cursor:pointer;color:var(--blue);font-size:11px;list-style-position:inside;white-space:nowrap}.statdrop[open]{min-width:240px}.statdrop .statcontent{padding:7px;margin-top:5px;background:#0c1425;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:11px;line-height:1.55}.statteam{display:grid;gap:3px;padding:4px 0;color:var(--muted);font-size:11px}.statteam b{color:var(--txt)}.statmuted{color:var(--amber)}.stat-divider{border-top:1px solid var(--line);margin:7px 0}.statrows{display:grid;gap:7px}.statline{display:flex;justify-content:space-between;align-items:center;gap:14px}.statline span{color:var(--muted)}.statline b{color:var(--txt);white-space:nowrap}.market-panel{padding-top:11px;padding-bottom:11px}.market-panel .section-collapse-content{padding-top:10px}.print-note{color:#555;font-size:12px}.marketgrid label{display:flex;gap:7px;align-items:center;background:#101a2d;border:1px solid var(--line);padding:8px;border-radius:8px;font-size:12px;color:var(--muted)}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.wrap{padding:13px}.top{align-items:flex-start;flex-direction:column}.marketgrid{grid-template-columns:repeat(2,1fr)}}
+.section-collapse>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;user-select:none;min-height:26px}.section-collapse>summary::-webkit-details-marker{display:none}.section-collapse>summary h2{margin:0!important;font-size:15px}.section-collapse>summary:after{content:"+";display:inline-block;color:var(--blue);font-family:Arial,sans-serif;font-size:17px;font-weight:700;line-height:1;margin-left:4px}.section-collapse[open]>summary:after{content:"-"}.collapse-label{margin-left:auto;color:var(--blue);font-size:11px;font-weight:600;white-space:nowrap}.section-collapse-content{padding-top:12px}.calendar-panel{padding-top:11px;padding-bottom:11px}.results-group-heading{display:flex;align-items:baseline;gap:12px;margin:12px 0 7px;font-size:13px}.results-group-heading span{color:var(--muted);font-size:11px}.out-filter-collapse{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0e1728}.out-filter-collapse>summary h2{font-size:13px!important}.out-filter-collapse .section-collapse-content{padding-top:10px}.search-controls{padding:10px 0 2px}.calendar-panel>.status{margin-top:8px;margin-bottom:8px}.calendar-panel>.section-collapse{border-top:1px solid var(--line);padding-top:9px}.results-group-heading+.tablewrap table{min-width:1180px}.out-filter-collapse .tablewrap table{min-width:1180px}
+.logo{overflow:hidden;flex:0 0 48px}.logo img{display:block;width:100%;height:100%;object-fit:contain}
+.mobile-nav{display:none}
+@media(max-width:760px){
+ html{scroll-behavior:smooth}
+ body{font:14px/1.45 Roboto,"Segoe UI",Arial,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .wrap{width:100%;max-width:100%;padding:10px 10px 22px}
+ .top{display:flex;flex-direction:row;align-items:center;gap:8px;margin-bottom:12px}
+ .brand{gap:8px;min-width:0;flex:1}
+ .logo{width:50px;height:50px;flex-basis:50px;border-radius:13px}
+ .brand h1{font-size:18px;letter-spacing:.5px;line-height:1.15}
+ .eyebrow{font-size:8px;letter-spacing:1.2px}
+ .sub{font-size:9px}
+ .pill{font-size:8px;line-height:1.2;white-space:normal;text-align:center;padding:5px 7px;max-width:92px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .metric{padding:10px;border-radius:11px;min-width:0}
+ .metric .label{font-size:10px}.metric .num{font-size:20px;line-height:1.1}.metric .hint{font-size:9px}
+ .section{margin-top:11px}.panel{padding:10px;border-radius:12px}.section h2{font-size:15px}
+ .settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+ .settings .field{min-width:0;font-size:10px}
+ .field input,.field select{width:100%;min-width:0;max-width:100%;min-height:44px;padding:8px;font-size:16px}
+ .search-controls .btn{width:100%;min-height:44px}.search-controls #loadOnline,.search-controls #refresh{grid-column:span 1}
+ .btn{min-height:42px;padding:9px 10px;font-size:12px;touch-action:manipulation}
+ .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+ .toolbar .btn{width:100%;min-height:42px;text-align:center;white-space:normal}
+ .sliphead{align-items:stretch;gap:9px}.sliphead>div:first-child{min-width:0}
+ .sliphead .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .marketgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .marketgrid label{font-size:10px;padding:8px;min-height:40px}
+ #diagnostics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .slip-total{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px}
+ .slip-total span{font-size:11px;min-width:0}.slip-total b{display:block;font-size:16px;overflow-wrap:anywhere}
+ .two{grid-template-columns:1fr;gap:9px}
+ .statdrop{min-width:0;width:100%}.statdrop[open]{min-width:0;width:100%}.statdrop .statcontent{font-size:12px}
+ .section-collapse>summary{gap:7px}.section-collapse>summary h2{font-size:13px!important}
+ .collapse-label{font-size:10px;white-space:normal;text-align:right}
+ .status,.note,.small{font-size:11px}
+ .results-group-heading{display:block}.results-group-heading span{display:block;margin-top:3px}
+ .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .results-group-heading+.tablewrap table,.out-filter-collapse .tablewrap table,#mySlip .tablewrap table{display:block;width:100%;min-width:0}
+ .results-group-heading+.tablewrap thead,.out-filter-collapse .tablewrap thead,#mySlip .tablewrap thead{display:none}
+ #results,#filteredOutResults,#slipRows{display:block;width:100%}
+ #results tr,#filteredOutResults tr,#slipRows tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:8px;margin:7px 0;border:1px solid var(--line);border-radius:11px;background:#101a2d}
+ #results td,#filteredOutResults td,#slipRows td{display:flex;flex-direction:column;min-width:0;padding:6px 5px;border:0;white-space:normal;overflow-wrap:anywhere;font-size:12px}
+ #results td:before,#filteredOutResults td:before,#slipRows td:before{display:block;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.35px;margin-bottom:2px}
+ #results td:nth-child(1):before,#filteredOutResults td:nth-child(1):before{content:"GIORNO"}
+ #results td:nth-child(2):before,#filteredOutResults td:nth-child(2):before{content:"PARTITA"}
+ #results td:nth-child(3):before,#filteredOutResults td:nth-child(3):before{content:"CAMPIONATO"}
+ #results td:nth-child(4):before,#filteredOutResults td:nth-child(4):before{content:"MERCATO / ESITO"}
+ #results td:nth-child(5):before,#filteredOutResults td:nth-child(5):before{content:"PROBABILITA"}
+ #results td:nth-child(6):before,#filteredOutResults td:nth-child(6):before{content:"QUOTA REALE"}
+ #results td:nth-child(7):before,#filteredOutResults td:nth-child(7):before{content:"QUOTA EQUA"}
+ #results td:nth-child(8):before,#filteredOutResults td:nth-child(8):before{content:"QUOTA STORICA"}
+ #results td:nth-child(9):before,#filteredOutResults td:nth-child(9):before{content:"SCARTO"}
+ #results td:nth-child(10):before,#filteredOutResults td:nth-child(10):before{content:"EV"}
+ #results td:nth-child(11):before,#filteredOutResults td:nth-child(11):before{content:"ESITO FILTRO"}
+ #results td:nth-child(12):before,#filteredOutResults td:nth-child(12):before{content:"SCHEDINA"}
+ #results td:nth-child(2),#filteredOutResults td:nth-child(2),#results td:nth-child(11),#filteredOutResults td:nth-child(11),#results td:nth-child(12),#filteredOutResults td:nth-child(12),#slipRows td:first-child{grid-column:1/-1}
+ #results td[colspan],#filteredOutResults td[colspan],#slipRows td[colspan]{grid-column:1/-1;text-align:center}
+ #results td button,#filteredOutResults td button,#slipRows .btn{width:100%;min-height:40px}
+ #slipRows td:nth-child(1):before{content:"PARTITA / GIORNO"}
+ #slipRows td:nth-child(2):before{content:"MERCATO / PROBABILITA"}
+ #slipRows td:nth-child(3):before{content:"QUOTA"}
+ #slipRows td:nth-child(4):before{content:"TIPO QUOTA"}
+ #slipRows td:nth-child(5):before{content:"AZIONE"}
+ #mySlip .settings{grid-template-columns:1fr}#mySlip .settings .metric{width:100%}
+ .foot{font-size:10px}
+ .mobile-nav{position:fixed;z-index:1000;left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:6px;border:1px solid #314363;border-radius:14px;background:rgba(12,20,37,.96);box-shadow:0 7px 24px rgba(0,0,0,.4);backdrop-filter:blur(12px)}
+ .mobile-nav a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:5px 3px;border-radius:9px;background:#192641;color:var(--txt);text-decoration:none;font-size:11px;font-weight:700;text-align:center}
+ #filters,#selectionResults,#mySlip{scroll-margin-top:12px}
+}
+
+/* Football Edge 1.8.2 - layout pulito e adattivo */
+html,body{width:100%;min-height:100%;}
+body{min-height:100vh;min-height:100dvh;}
+.wrap{width:100%;max-width:1600px;min-height:100vh;min-height:100dvh;padding:14px;}
+.top{justify-content:flex-start;margin-bottom:14px;}
+.brand{gap:12px;}
+.brand h1{font-size:23px;letter-spacing:1.1px;}
+.calendar-panel{width:100%;}
+.fixture-table table{min-width:760px;}
+.statdrop{display:block;width:100%;min-width:230px;}
+.statdrop summary{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #365078;border-radius:8px;background:#172641;color:var(--blue);font-size:12px;font-weight:700;white-space:normal;}
+.statdrop summary:before{content:'+';font-size:15px;font-weight:800;}
+.statdrop[open] summary:before{content:'−';}
+.statdrop[open]{min-width:300px;}
+.statdrop .statcontent{width:100%;min-width:0;padding:10px;margin-top:7px;background:#0c1425;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:12px;line-height:1.5;white-space:normal;}
+.stat-section-title{margin:5px 0 7px;color:var(--txt);font-size:12px;font-weight:700;}
+.match-stat-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;margin:0 0 10px;}
+.match-stat-table th,.match-stat-table td{padding:6px 7px;font-size:11px;overflow-wrap:anywhere;}
+.match-stat-table th{position:static;background:#14213a;}
+.match-stat-table th:first-child,.match-stat-table td:first-child{width:43%;}
+.match-stat-table td:not(:first-child),.match-stat-table th:not(:first-child){text-align:center;}
+.stat-footnote{font-size:10px;color:var(--muted);margin:5px 0 0;}
+#quickSlipToday{border-color:#39d98a;background:#175b45;}
+@media(max-width:760px){
+ .wrap{width:100%;max-width:100%;padding:10px 10px calc(88px + env(safe-area-inset-bottom));}
+ .top{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0 0 12px;}
+ .brand{gap:9px;min-width:0;}
+ .logo{width:48px;height:48px;flex-basis:48px;}
+ .brand h1{font-size:20px;letter-spacing:.7px;line-height:1.15;}
+ .section{margin-top:10px;}
+ .calendar-panel{padding:10px;}
+ .fixture-table{width:100%;overflow:visible;border:0;}
+ .fixture-table table{display:block;width:100%;min-width:0;}
+ .fixture-table thead{display:none;}
+ #fixturesView{display:block;width:100%;}
+ #fixturesView tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;padding:9px;margin:8px 0;border:1px solid var(--line);border-radius:11px;background:#101a2d;}
+ #fixturesView td{display:flex;flex-direction:column;min-width:0;padding:6px 4px;border:0;white-space:normal;overflow-wrap:anywhere;font-size:12px;}
+ #fixturesView td:nth-child(1):before{content:'GIORNO';}
+ #fixturesView td:nth-child(2):before{content:'ORA';}
+ #fixturesView td:nth-child(3):before{content:'CAMPIONATO';}
+ #fixturesView td:nth-child(4):before{content:'PARTITA';}
+ #fixturesView td:nth-child(5):before{content:'STATISTICHE DELLA PARTITA';}
+ #fixturesView td:nth-child(6):before{content:'QUOTE FONTE';}
+ #fixturesView td:before{display:block;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.35px;margin-bottom:3px;}
+ #fixturesView td:nth-child(4),#fixturesView td:nth-child(5),#fixturesView td:nth-child(6){grid-column:1/-1;}
+ #fixturesView td:nth-child(5) .statdrop{width:100%;min-width:0;}
+ #fixturesView td:nth-child(5) .statdrop[open]{min-width:0;}
+ #fixturesView td:nth-child(5) .statcontent{width:100%;}
+ .match-stat-table th,.match-stat-table td{font-size:10px;padding:6px 4px;}
+ .match-stat-table th:first-child,.match-stat-table td:first-child{width:42%;}
+ .sliphead .toolbar{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #quickSlipToday{grid-column:1/-1;}
+}
+
+
+/* Football Edge 1.8.2 - pagine e monitoraggio schedine */
+[hidden]{display:none!important}
+.page-tabs{display:flex;gap:8px;margin:0 0 12px;padding:5px;border:1px solid var(--line);border-radius:12px;background:#101a2d}
+.page-tab{flex:1;min-height:42px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:8px 12px}
+.page-tab.active{background:#1b3150;border-color:#365078;color:var(--txt)}
+.tab-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:4px;border-radius:20px;background:#263b5d;color:#dce8ff;font-size:11px}
+.search-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search-actions .btn{min-height:40px}
+#quickSlipToday{border-color:#39d98a;background:#175b45}
+#followSlip{background:#175b45;border-color:#39d98a}
+.stat-explain{margin:5px 0 9px;color:var(--muted);font-size:11px;line-height:1.45}
+.statcontent .stat-section-title{margin:9px 0 6px;padding-top:5px;border-top:1px solid #263653;color:#e6eeff;font-size:12px}
+.statcontent .stat-section-title:first-child{margin-top:0;border-top:0;padding-top:0}
+.match-stat-table td:first-child{color:#d8e3f7}
+.tracking-list{display:grid;gap:12px;margin-top:12px}
+.tracking-ticket{border:1px solid var(--line);border-radius:12px;padding:12px;background:linear-gradient(145deg,#121d33,#0d1628)}
+.tracking-ticket-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.tracking-ticket-title{font-size:14px;font-weight:700;margin:0 0 4px}
+.track-badge{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700;white-space:nowrap;background:#25344c;color:#cbd8ef}
+.track-badge.won{background:#153b30;color:var(--green)}
+.track-badge.lost{background:#40252b;color:var(--red)}
+.track-badge.wait{background:#40341d;color:var(--amber)}
+.track-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.track-metric{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#0d1729;min-width:110px}
+.track-metric span{display:block;color:var(--muted);font-size:10px}
+.track-metric b{display:block;margin-top:3px;font-size:14px}
+.track-picks{display:grid;gap:7px;margin-top:9px}
+.track-pick{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(110px,.9fr) minmax(95px,.7fr);gap:8px;align-items:center;padding:9px;border:1px solid #263653;border-radius:9px;background:#0b1425}
+.track-pick-main{min-width:0}
+.track-pick-main strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.track-pick-main span,.track-pick-detail{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.track-pick-state{font-size:11px;font-weight:700}
+.track-pick-state.won{color:var(--green)}.track-pick-state.lost{color:var(--red)}.track-pick-state.wait{color:var(--amber)}
+.track-status-select{width:100%;min-width:0;max-width:100%;padding:7px;border:1px solid var(--line);border-radius:7px;background:#111d32;color:var(--txt);font-size:11px}
+.tracking-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.tracking-actions .btn{min-height:36px}
+@media(max-width:760px){
+ .page-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:9px}
+ .page-tab{min-width:0;font-size:12px;padding:7px 4px;min-height:40px}
+ .search-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .search-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;width:100%}
+ .search-actions #loadOnline{grid-column:1/-1}
+ .search-actions .btn{width:100%;min-width:0;white-space:normal;min-height:42px;font-size:11px;padding:7px 5px}
+ .search-actions #quickSlipToday{grid-column:auto}
+ .tracking-ticket{padding:10px}
+ .track-pick{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .track-pick .track-status-select{grid-column:1/-1}
+ .track-metric{flex:1;min-width:calc(50% - 8px)}
+ .tracking-actions{justify-content:stretch}
+ .tracking-actions .btn{flex:1}
+}
+
+
+/* Football Edge 1.8.3 - correzione confronto squadre e schedina compatta */
+.stat-team-name{display:block;color:#edf3ff;font-size:11px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.stat-team-role{display:block;margin-top:3px;color:#77a9ff;font-size:9px;font-weight:800;letter-spacing:.45px}
+.stat-explain{line-height:1.5}
+.slip-list{display:grid;gap:6px;margin-top:10px}
+#slipRows.slip-list{display:grid!important;width:100%}
+.slip-item{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:#101a2d}
+.slip-item-main{min-width:0;display:grid;gap:3px}
+.slip-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.slip-match{min-width:0;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.slip-odds{flex:0 0 auto;padding:3px 7px;border-radius:7px;background:#153b30;color:var(--green);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.slip-item-market{font-size:11px;color:#e3ebfa;line-height:1.3;overflow-wrap:anywhere}
+.slip-item-market span,.slip-item-sub{color:var(--muted);font-size:10px}
+.slip-item-details{margin-top:1px}
+.slip-item-details summary{cursor:pointer;color:var(--blue);font-size:10px;list-style-position:inside}
+.slip-detail-grid{display:flex;flex-wrap:wrap;gap:5px 12px;padding:6px 0 1px;color:var(--muted);font-size:10px}
+.slip-detail-grid b{color:var(--txt)}
+.slip-remove{width:32px;height:32px;padding:0;border:1px solid #60404b;border-radius:8px;background:#2c1b27;color:#ff9aa6;font-size:20px;line-height:1;cursor:pointer}
+@media(max-width:760px){
+ .fixture-table > table > thead{display:none}
+ #fixturesView > tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;padding:9px;margin:8px 0;border:1px solid var(--line);border-radius:11px;background:#101a2d}
+ #fixturesView > tr > td{display:flex;flex-direction:column;min-width:0;padding:6px 4px;border:0;white-space:normal;overflow-wrap:anywhere;font-size:12px}
+ #fixturesView > tr > td:nth-child(1):before{content:'GIORNO'}
+ #fixturesView > tr > td:nth-child(2):before{content:'ORA'}
+ #fixturesView > tr > td:nth-child(3):before{content:'CAMPIONATO'}
+ #fixturesView > tr > td:nth-child(4):before{content:'PARTITA'}
+ #fixturesView > tr > td:nth-child(5):before{content:'STATISTICHE DELLA PARTITA'}
+ #fixturesView > tr > td:nth-child(6):before{content:'QUOTE FONTE'}
+ #fixturesView > tr > td:before{display:block;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.35px;margin-bottom:3px}
+ #fixturesView > tr > td:nth-child(4),#fixturesView > tr > td:nth-child(5),#fixturesView > tr > td:nth-child(6){grid-column:1/-1}
+ .match-stat-table{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed}
+ .match-stat-table thead{display:table-header-group!important}
+ .match-stat-table tbody{display:table-row-group!important}
+ .match-stat-table tr{display:table-row!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+ .match-stat-table th,.match-stat-table td{display:table-cell!important;vertical-align:middle;font-size:10px;padding:6px 4px;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+ .match-stat-table th:first-child,.match-stat-table td:first-child{width:44%}
+ .match-stat-table th:not(:first-child),.match-stat-table td:not(:first-child){width:28%;text-align:center}
+ .match-stat-table td:before,.match-stat-table th:before{display:none!important;content:none!important}
+}
+
+
+/* Football Edge 1.8.4 - selezioni automatiche compatte */
+.selection-list{display:grid;gap:7px;margin-top:9px;min-width:0}
+#results.selection-list,#filteredOutResults.selection-list{display:grid!important;grid-template-columns:minmax(0,1fr);}
+.selection-card{display:grid;gap:6px;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#111b30,#0d1628)}
+.selection-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.selection-card-main{display:grid;gap:2px;min-width:0}
+.selection-card-main strong{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.selection-card-main span{color:var(--muted);font-size:10px}
+.selection-card-status{flex:0 0 auto}
+.selection-card-status .tag{font-size:9px;padding:4px 6px}
+.selection-card-market{font-size:11px;font-weight:600;color:#dce7fb;line-height:1.3;overflow-wrap:anywhere}
+.selection-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;padding-top:6px;border-top:1px solid rgba(38,54,83,.75)}
+.selection-card-metrics{display:flex;align-items:center;gap:16px;min-width:0}
+.selection-card-metric{display:grid;gap:1px}
+.selection-card-metric span{font-size:9px;color:var(--muted)}
+.selection-card-metric b{font-size:13px;font-variant-numeric:tabular-nums}
+.selection-card-action{flex:0 0 auto}
+.selection-add{padding:6px 10px;font-size:10px;min-height:31px}
+.selection-details{border-top:1px solid rgba(38,54,83,.55);padding-top:5px}
+.selection-details summary{cursor:pointer;color:var(--blue);font-size:10px;list-style-position:inside}
+.selection-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;padding:8px;margin-top:5px;border:1px solid var(--line);border-radius:8px;background:#0b1425;color:var(--muted);font-size:10px;line-height:1.4}
+.selection-detail-grid b{color:var(--txt);font-weight:600}
+.selection-reason{grid-column:1/-1;color:var(--amber)}
+@media(max-width:760px){
+ .selection-card{padding:8px 9px;gap:5px}
+ .selection-card-main strong{font-size:11px}
+ .selection-card-main span{font-size:9px}
+ .selection-card-market{font-size:10px}
+ .selection-card-metrics{gap:12px}
+ .selection-card-metric span{font-size:8px}
+ .selection-card-metric b{font-size:12px}
+ .selection-add{min-height:29px;padding:5px 8px;font-size:10px}
+ .selection-detail-grid{gap:5px 8px;font-size:9px}
+}
+
+
+/* Football Edge 1.8.6 - settings, bankroll, progress, themes */
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--txt);font-size:20px;cursor:pointer}
+.page-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.page-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.page-tab{font-size:10px;padding:7px 2px}}
+.search-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:9px}
+.search-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.search-actions .btn{width:100%;min-width:0}
+.date-validation{grid-column:1/-1;min-height:17px;color:var(--red);font-size:11px}
+@media(max-width:760px){.search-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.search-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.search-actions #loadOnline{grid-column:span 2}.date-validation{grid-column:1/-1}}
+.modal-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(2,7,17,.78);display:grid;place-items:center;padding:15px;overflow:auto}
+.modal-card{width:min(650px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 20px 70px rgba(0,0,0,.4)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.modal-head h2{margin:0;font-size:17px}
+.settings-section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.settings-section h3{margin:0 0 8px;font-size:13px}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(max-width:520px){.settings-grid{grid-template-columns:1fr}}
+.progress-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(4,10,22,.78);display:grid;place-items:center;padding:18px}
+.progress-card{width:min(390px,100%);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+.progress-track{height:9px;border-radius:20px;background:var(--panel2);overflow:hidden;margin:12px 0 7px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2c9b70,#72b5ff);transition:width .18s ease}
+.bank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0}
+.bank-metric{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}
+.bank-metric span{display:block;color:var(--muted);font-size:10px}
+.bank-metric strong{display:block;font-size:18px;margin-top:4px;overflow-wrap:anywhere}
+.bank-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end}
+.bank-history{display:grid;gap:8px;margin-top:10px}
+.bank-entry{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel2);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.bank-entry strong{font-size:12px}.bank-entry small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.bank-state{font-size:10px;font-weight:700;color:var(--amber)}.bank-state.won{color:var(--green)}.bank-state.lost{color:var(--red)}
+@media(max-width:760px){.bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bank-metric strong{font-size:16px}.bank-form{grid-template-columns:repeat(2,minmax(0,1fr))}.bank-form .btn{grid-column:1/-1}.bank-entry{align-items:flex-start}}
+.notice{padding:9px 11px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:11px;line-height:1.45;background:var(--panel2)}
+.warning-box{border-color:#8a6930;color:var(--amber)}
+.danger-box{border-color:#85434c;color:var(--red)}
+[data-theme="light"]{color-scheme:light;--bg:#f2f5fa;--panel:#ffffff;--panel2:#edf2f8;--line:#d5deea;--txt:#172337;--muted:#607087;--green:#148453;--amber:#9a6500;--red:#c13a4a;--blue:#245fb4}
+[data-theme="light"] body{background:radial-gradient(ellipse at 15% 0%,#dce8f8 0,transparent 42%),var(--bg);color:var(--txt)}
+[data-theme="light"] .panel,[data-theme="light"] .metric,[data-theme="light"] .modal-card,[data-theme="light"] .progress-card{background:#fff;border-color:var(--line)}
+[data-theme="light"] .page-tabs,[data-theme="light"] .slip-total,[data-theme="light"] .selection-card,[data-theme="light"] .tracking-ticket,[data-theme="light"] .track-pick,[data-theme="light"] .track-metric,[data-theme="light"] .slip-item,[data-theme="light"] .bank-metric,[data-theme="light"] .bank-entry,[data-theme="light"] .notice{background:#edf2f8;border-color:var(--line)}
+[data-theme="light"] .page-tab.active{background:#dce8f8;color:#173b70;border-color:#aec6e8}
+[data-theme="light"] .field input,[data-theme="light"] .field select,[data-theme="light"] .track-status-select{background:#fff;color:#172337;border-color:#c8d3e2}
+[data-theme="light"] th{background:#e8eef6;color:#4f6077}
+[data-theme="light"] .statcontent{background:#f4f7fb;color:#506078;border-color:#d5deea}
+[data-theme="light"] .statcontent .stat-section-title,[data-theme="light"] .statteam b,[data-theme="light"] .statline b{color:#172337}
+[data-theme="light"] #results tr,[data-theme="light"] #filteredOutResults tr,[data-theme="light"] #slipRows tr,[data-theme="light"] #fixturesView>tr{background:#fff;border-color:#d5deea}
+[data-theme="light"] .selection-card-market,[data-theme="light"] .slip-item-market{color:#27384f}
+[data-theme="light"] .selection-add,[data-theme="light"] .btn{color:#172337}
+[data-theme="light"] .btn.primary{color:#fff}
+[data-theme="light"] .icon-btn{background:#fff;color:#172337}
+
+
+/* 1.8.6 - correzioni contrasto tema chiaro */
+[data-theme="light"] .statdrop summary{background:#e8eef6!important;color:#245fb4!important;border-color:#c8d6e8!important}
+[data-theme="light"] .out-filter-collapse,[data-theme="light"] .marketgrid label{background:#edf2f8!important;color:#43536a!important;border-color:#d5deea!important}
+[data-theme="light"] .statcontent .stat-section-title,[data-theme="light"] .stat-section-title{color:#172337!important;border-color:#d5deea!important}
+[data-theme="light"] .match-stat-table th{background:#e8eef6!important;color:#40516a!important}
+[data-theme="light"] .match-stat-table td:first-child,[data-theme="light"] .stat-team-name{color:#172337!important}
+[data-theme="light"] .stat-team-role{color:#245fb4!important}
+[data-theme="light"] .tracking-ticket,[data-theme="light"] .track-pick,[data-theme="light"] .track-metric,[data-theme="light"] .slip-item,[data-theme="light"] .selection-card,[data-theme="light"] .selection-detail-grid,[data-theme="light"] .bank-entry{color:#172337!important;background:#edf2f8!important;border-color:#d5deea!important}
+[data-theme="light"] .tracking-ticket-title,[data-theme="light"] .track-pick-main strong,[data-theme="light"] .track-pick-main b,[data-theme="light"] .slip-detail-grid b,[data-theme="light"] .selection-detail-grid b,[data-theme="light"] .selection-card-market,[data-theme="light"] .slip-item-market{color:#172337!important}
+[data-theme="light"] .track-pick-main span,[data-theme="light"] .track-pick-detail,[data-theme="light"] .track-metric span,[data-theme="light"] .slip-item-sub,[data-theme="light"] .slip-detail-grid,[data-theme="light"] .selection-card-main span,[data-theme="light"] .selection-card-metric span,[data-theme="light"] .bank-entry small{color:#52627a!important}
+[data-theme="light"] .page-tabs{background:#e8eef6!important}
+[data-theme="light"] .page-tab{color:#52627a!important}
+[data-theme="light"] .page-tab.active{color:#173b70!important;background:#dce8f8!important}
+[data-theme="light"] .tab-count{background:#d4e0ef!important;color:#173b70!important}
+[data-theme="light"] .mobile-nav{background:rgba(235,241,249,.97)!important;border-color:#c8d3e2!important}
+[data-theme="light"] .mobile-nav a{background:#dce6f2!important;color:#172337!important}
+[data-theme="light"] .tag{background:#dff4e9!important;color:#116b43!important}
+[data-theme="light"] .tag.warn,[data-theme="light"] .track-badge.wait{background:#fff1cf!important;color:#805600!important}
+[data-theme="light"] .tag.bad,[data-theme="light"] .tag.out,[data-theme="light"] .track-badge.lost{background:#fde5e8!important;color:#a52e40!important}
+[data-theme="light"] .track-badge{background:#e1e9f3!important;color:#34465e!important}
+[data-theme="light"] .track-badge.won{background:#dff4e9!important;color:#116b43!important}
+[data-theme="light"] .slip-odds{background:#dff4e9!important;color:#116b43!important}
+[data-theme="light"] .slip-remove{background:#fde5e8!important;color:#a52e40!important;border-color:#e4bdc4!important}
+[data-theme="light"] .selection-reason{color:#8a5b00!important}
+[data-theme="light"] .date-validation{color:#b42336!important}
+[data-theme="light"] .notice{color:#43536a!important}
+[data-theme="light"] .btn:not(.primary){background:#e8eef6!important;color:#172337!important;border-color:#c8d3e2!important}
+[data-theme="light"] .btn.primary{background:#1d6b50!important;color:#fff!important}
+
+html{min-height:100%;}body{min-height:100vh;min-height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}button,input,select,textarea{font:inherit}input,select,textarea{font-size:16px}@supports (-webkit-touch-callout:none){body{-webkit-tap-highlight-color:transparent}}</style></head><body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo"><img src="logo.png" alt="Football Edge"></div><div><h1>FOOTBALL EDGE</h1><div class="sub">by luca3193</div></div></div><div class="top-actions"><button class="icon-btn" id="openSettings" type="button" aria-label="Impostazioni" title="Impostazioni">⚙</button></div></header>
+<nav class="page-tabs" aria-label="Sezioni principali">
+<button class="page-tab active" id="tabAnalysis" type="button">Analisi partite</button>
+<button class="page-tab" id="tabTracking" type="button">Segui schedine <span id="trackedCount" class="tab-count">0</span></button>
+<button class="page-tab" id="tabBankroll" type="button">Bankroll</button>
+</nav>
+<div id="analysisPage">
+<section class="section panel calendar-panel" id="calendar">
+<div class="settings search-controls">
+<label class="field">Dal giorno<input id="dateFrom" type="date" required></label>
+<label class="field">Al giorno<input id="dateTo" type="date" required></label>
+<label class="field">Probabilità minima (%)<input id="minProb" type="number" min="50" max="99" value="70"></label>
+<label class="field">Quota minima<input id="minOdds" type="number" min="1" max="100" step="0.01" value="1.30"></label>
+<label class="field">Campionato<select id="league"><option value="all">Top Europa (5 campionati)</option><option value="ITA_1_serie-a">Serie A</option><option value="ENG_1_premier-league">Premier League</option><option value="ESP_1_la-liga">La Liga</option><option value="GER_1_bundesliga">Bundesliga</option><option value="FRA_1_ligue-1">Ligue 1</option><option value="UEFA_1_champions-league">Champions League</option><option value="UEFA_1_europa-league">Europa League</option></select></label>
+<div class="search-actions"><button class="btn primary" id="loadOnline">Scarica dati online</button><button class="btn" id="refresh">Aggiorna dati</button><button class="btn" id="recalc">Ricalcola</button><button class="btn" id="export">Esporta CSV</button><button class="btn quick-top" id="quickSlipToday" type="button">Schedina veloce oggi</button></div>
+<div class="date-validation" id="dateValidation" aria-live="polite"></div>
+</div>
+<div class="status" id="apiStatus">Nessun download automatico all’apertura. Scegli un intervallo e premi “Aggiorna”; “Schedina veloce oggi” scarica le partite odierne solo quando lo premi. Fonte pubblica non live.</div>
+<details class="section-collapse"><summary><h2>① Calendario partite</h2><span class="collapse-label">Mostra / nascondi calendario</span></summary><div class="section-collapse-content">
+<div class="tablewrap fixture-table"><table><thead><tr><th>Giorno</th><th>Ora</th><th>Campionato</th><th>Partita</th><th>Statistiche della partita</th><th>Quote fonte</th></tr></thead><tbody id="fixturesView"><tr><td colspan="6" class="empty">Seleziona un intervallo di date e premi “Scarica dati online”.</td></tr></tbody></table></div>
+<p class="note">Apri “Statistiche partita” sulla singola gara per confrontare forma recente, gol, rendimento casa/trasferta, corner, cartellini e stime del modello. I dati storici possono essere incompleti o in ritardo e non sono statistiche live.</p>
+</div></details></section>
+<div class="status" id="calcStatus">La quota storica è un riferimento statistico, non un prezzo disponibile. EV resta informativo e NON è un filtro. Idoneità basata soltanto su probabilità minima e quota minima. Nessuna giocata viene piazzata automaticamente.</div>
+<section class="section panel" id="selectionResults"><div class="sliphead"><h2 style="margin:0">② Selezioni automatiche</h2><div class="toolbar"><button class="btn" id="addAllEligible" type="button">Aggiungi tutte le idonee</button><button class="btn" id="addAllEstimated" type="button">Aggiungi opportunità stimate</button><button class="btn" id="goToSlip" type="button">Vai alla schedina ↓</button></div></div><p class="note">L’app valuta automaticamente tutti i mercati disponibili. Una selezione è idonea se supera entrambe le soglie impostate e dispone di una quota reale; le opportunità basate su quote storiche restano separate e sono solo indicative.</p><div class="results-group-heading"><strong>Idonei e opportunità stimate</strong><span>Mostriamo soltanto partita, mercato, probabilità e quota. Gli altri dati sono disponibili aprendo i dettagli.</span></div><div id="results" class="selection-list"><div class="empty">Nessun dato ancora.</div></div><details class="section-collapse out-filter-collapse" id="outFilterDetails"><summary><h2>Fuori filtro (<span id="outFilterCount">0</span>)</h2><span class="collapse-label">Apri dettagli</span></summary><div class="section-collapse-content"><div id="filteredOutResults" class="selection-list"><div class="empty">Nessun dato fuori filtro.</div></div></div></details></section>
+<section class="section panel" id="mySlip"><div class="sliphead"><div><h2 style="margin:0">③ La mia schedina</h2><div class="note">Massimo un esito per partita. Puoi aggiungere sia selezioni con quota reale sia opportunità stimate con quota prevista: queste ultime sono simulazioni da verificare, non prezzi giocabili.</div></div><div class="toolbar"><button class="btn primary" id="followSlip">Segui</button><button class="btn" id="copySlip">Copia schedina</button><button class="btn" id="printLotto">Stampa</button><button class="btn" id="clearSlip">Svuota</button></div></div><div id="slipSummary" class="slip-total"><span>Selezioni <b id="slipCount">0</b></span><span>Quota totale <b id="slipOdds">—</b></span><span>Probabilità combinata teorica <b id="slipProb">—</b></span></div><div class="settings" style="margin:12px 0"><label class="field">Importo giocato (€)<input id="stakeAmount" type="number" min="0.01" step="0.01" value="3"></label><div class="metric" style="padding:9px 13px"><div class="label">Incasso lordo previsto (puntata × quota totale)</div><div class="num" id="grossPayout" style="font-size:20px">—</div></div></div><div class="slip-total" id="returnSummary"><span>Utile netto se vinci <b id="netWin">—</b></span><span>Valore atteso <b id="expectedValue">—</b></span><span>Rendimento atteso <b id="expectedRoi">—</b></span></div><div class="note">L'incasso lordo viene calcolato automaticamente moltiplicando la puntata per la quota totale della schedina. Comprende la restituzione della puntata. L’incasso lordo è quanto si riceverebbe in caso di vincita. Il valore atteso è calcolato come (probabilità combinata × incasso lordo) − puntata. La probabilità combinata è una stima e presume indipendenza tra eventi: può essere poco affidabile per selezioni correlate.</div><div id="slipRows" class="slip-list"><div class="empty">Nessuna selezione in schedina. Aggiungi un esito con quota reale o un’opportunità stimata.</div></div><div class="note" id="slipNote">La probabilità combinata è il prodotto delle probabilità individuali e presume indipendenza tra eventi: è solo indicativa, soprattutto se le selezioni sono correlate o appartengono alla stessa partita.</div></section>
+<section class="section panel"><p class="note">I dati provengono da archivi open e non costituiscono un feed live. Le quote storiche sono stime statistiche, non prezzi offerti da un bookmaker. Verifica sempre quote, mercati e orari prima di qualsiasi decisione.</p></section>
+<nav class="mobile-nav" aria-label="Navigazione rapida"><a href="#calendar">Partite</a><a href="#calendar">Filtri</a><a href="#selectionResults">Selezioni</a><a href="#mySlip">Schedina</a></nav>
+</div>
+<section class="section panel tracking-page" id="trackingPage" hidden>
+ <div class="sliphead">
+  <div><h2 style="margin:0">Schedine seguite</h2><p class="note">Qui trovi le schedine salvate con il tasto “Segui”. Gli esiti vengono verificati sui risultati pubblicati nel dataset: non sono aggiornamenti live.</p></div>
+  <div class="toolbar"><button class="btn primary" id="refreshTrackedResults" type="button">Aggiorna esiti</button></div>
+ </div>
+ <div class="status" id="trackingStatus">Le schedine che salvi appariranno qui.</div>
+ <div id="trackedTickets" class="tracking-list"><div class="empty">Nessuna schedina seguita.</div></div>
+</section>
+<section class="section panel" id="bankrollPage" hidden>
+ <div class="sliphead"><div><h2 style="margin:0">Gestione bankroll</h2><p class="note">Registro delle sole giocate realmente confermate. Le schedine generate o seguite non modificano il capitale finché non vengono registrate come giocate effettive.</p></div><span class="tag">Registro locale</span></div>
+ <div class="settings bank-form" style="margin:12px 0"><label class="field">Capitale iniziale (€)<input id="initialCapital" type="number" min="0" step="0.01" value="0"></label><label class="field">Limite settimanale (%)<input id="weeklyRiskPct" type="number" min="0" max="100" step="0.5" value="5"></label><label class="field">Giocate pianificate questa settimana<input id="weeklyPlannedBets" type="number" min="1" max="30" step="1" value="1"></label><button class="btn primary" id="saveBankSettings" type="button">Salva impostazioni</button></div>
+ <div class="bank-grid"><div class="bank-metric"><span>Capitale disponibile</span><strong id="bankAvailable">€ 0,00</strong></div><div class="bank-metric"><span>Esposizione aperta</span><strong id="bankExposure">€ 0,00</strong></div><div class="bank-metric"><span>Profitto / perdita</span><strong id="bankProfit">€ 0,00</strong></div><div class="bank-metric"><span>Budget settimanale residuo</span><strong id="bankWeeklyLeft">€ 0,00</strong></div></div>
+ <div class="notice" id="bankSuggestion">La puntata indicativa verra calcolata in base al limite settimanale e al numero di giocate pianificate.</div><div class="notice" id="bankSummary">Imposta il capitale iniziale e registra soltanto le schedine che hai effettivamente giocato. La puntata viene sottratta subito dal capitale disponibile; l'eventuale ritorno viene contabilizzato quando l'esito è definitivo.</div>
+ <div class="section settings-section"><h3>Registra una giocata reale</h3><div class="bank-form"><label class="field">Schedina da registrare<select id="bankTicketSelect"><option value="">Nessuna schedina disponibile</option></select><span class="note" id="bankTicketHelp">Puoi usare la schedina attuale oppure una già salvata in “Segui schedine”.</span></label><label class="field">Puntata effettiva (€)<input id="bankStake" type="number" min="0.01" step="0.01" placeholder="es. 5,00"></label><label class="field">Quota totale effettiva<input id="bankOdds" type="number" min="1.01" step="0.01" placeholder="es. 2,40"></label><button class="btn primary" id="registerRealBet" type="button">Registra come giocata</button></div><p class="note">Anche se la schedina nasce da quote indicative, puoi registrarla inserendo la quota totale effettivamente accettata. Puntata e quota reali sono inserite manualmente: l'app non può sapere autonomamente cosa hai giocato sul bookmaker.</p></div>
+ <div class="section settings-section"><h3>Combinata settimanale</h3><div class="bank-form"><label class="field">Probabilità combinata minima<select id="weeklyProbabilityFloor"><option value="0">Nessun minimo (massima probabilità assoluta)</option><option value="0.20">Almeno 20%</option><option value="0.30">Almeno 30%</option><option value="0.40">Almeno 40%</option></select></label><div class="notice">Settimana corrente, da oggi a domenica. Usa il campionato e le soglie impostate nella pagina Analisi. Solo quote reali e una selezione per partita. Massimo 7 partite.</div><button class="btn primary" id="makeWeeklySlip" type="button">Genera combinata settimanale</button></div><div id="weeklyReport" class="notice" style="margin-top:10px">La combinata verrà costruita dopo il caricamento dei dati della settimana.</div></div>
+ <div class="section settings-section"><h3>Storico bankroll</h3><div id="bankHistory" class="bank-history"><div class="empty">Non ci sono ancora giocate reali registrate.</div></div></div>
+</section>
+</main>
+<div class="modal-backdrop" id="settingsOverlay" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-head"><h2 id="settingsTitle">Impostazioni</h2><button class="icon-btn" id="closeSettings" type="button" aria-label="Chiudi">×</button></div>
+ <div class="settings-section"><h3>Aspetto</h3><label class="field">Tema<select id="themeSelect"><option value="system">Segui il sistema</option><option value="dark">Scuro</option><option value="light">Chiaro</option></select></label></div>
+ <div class="settings-section"><h3>Guida rapida</h3><details><summary>Come si usa Football Edge</summary><div class="notice" style="margin-top:8px"><p><b>1. Cerca le partite.</b> Scegli l’intervallo di date e il campionato, poi scarica i dati. Il calendario completo è chiuso all’apertura: puoi aprirlo quando vuoi.</p><p><b>2. Leggi le selezioni.</b> La probabilità è una stima del modello, non una certezza. La quota reale è quella presente nella fonte al momento dell’archivio; può essere cambiata o non essere più disponibile.</p><p><b>3. Prepara una schedina.</b> Aggiungi le selezioni che vuoi valutare. La probabilità combinata è indicativa e presume indipendenza tra eventi.</p><p><b>4. Segui una schedina.</b> Il monitoraggio degli esiti usa i risultati pubblicati nel dataset e può essere incompleto o in ritardo.</p><p><b>5. Gestisci il bankroll.</b> Le proposte non modificano il capitale. Solo la registrazione manuale di una giocata realmente effettuata sottrae la puntata dal capitale; l’esito aggiorna poi il saldo.</p></div></details></div>
+ <div class="settings-section"><h3>Offrimi un caffè</h3><p class="note">Se Football Edge ti è utile, puoi sostenere il progetto con una donazione volontaria.</p><a class="btn primary" href="https://www.paypal.com/pool/9vDcLPes5k" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Offrimi un caffè · PayPal</a></div>
+ <div class="settings-section"><h3>Informazioni e gioco responsabile</h3><details><summary>Fonti, limiti e avvertenze</summary><div class="notice" style="margin-top:8px"><p>Football Edge utilizza archivi e dataset pubblici disponibili online. I dati possono essere incompleti, non aggiornati, ritardati o contenere errori. Le quote archiviate non sono necessariamente disponibili presso un bookmaker.</p><p>Le probabilità sono stime statistiche prodotte da un modello e non garantiscono l’esito degli eventi. Le combinazioni possono avere probabilità effettive diverse da quelle stimate, anche per correlazione tra selezioni.</p><p>Football Edge è uno strumento informativo: non è un bookmaker, non accetta scommesse e non piazza giocate. Il gioco comporta il rischio di perdere denaro e può causare dipendenza. Non utilizzare denaro necessario, non inseguire le perdite e non giocare se non puoi permettertelo.</p></div></details></div>
+ <div class="settings-section"><h3>Aggiornamenti</h3><button class="btn primary" id="checkUpdates" type="button">Controlla aggiornamenti</button><div class="notice" id="updateStatus" style="margin-top:8px">Controllo automatico all’apertura attivo. Puoi avviare anche una verifica manuale.</div></div>
+ <div class="settings-section"><h3>Notifiche mirate</h3><label class="check"><input type="checkbox" id="notificationsEnabled"> Avvisi Radar quando aggiorno i dati</label><div class="settings-grid" style="margin-top:8px"><label class="field">Probabilità minima per avviso (%)<input id="notificationMinProb" type="number" min="50" max="99" value="75"></label><label class="field">Quota minima per avviso<input id="notificationMinOdds" type="number" min="1" step="0.01" value="1.30"></label></div><p class="note">Massimo un riepilogo opportunità al giorno. Gli avvisi vengono generati dopo un aggiornamento manuale dei dati: la fonte attuale non fornisce quote live e non è attivo un controllo in background.</p><div class="notice" id="notificationStatus">Attiva le notifiche soltanto se desideri ricevere questi avvisi.</div></div>
+ <div class="settings-section"><h3>Memoria e archivio</h3><div class="toolbar"><button class="btn" id="exportBackup" type="button">Esporta backup</button><button class="btn" id="importBackupButton" type="button">Importa backup</button><input id="backupFile" class="file" type="file" accept="application/json,.json"></div><p class="note">Il backup contiene impostazioni, schedine seguite, storico delle giocate e bankroll. Non include i dataset scaricati: dopo il ripristino potrai scaricarli di nuovo.</p><div class="toolbar"><button class="btn" id="clearCache" type="button">Pulisci cache e dati scaricati</button><button class="btn" id="clearAllData" type="button">Cancella anche storico e bankroll</button></div><p class="note">La pulizia cache mantiene schedine seguite, storico giocate e bankroll. La cancellazione completa elimina anche questi dati; esporta prima un backup.</p></div>
+ <div class="small" style="margin-top:12px">Football Edge 1.9.0 · by luca3193</div>
+ </div></div>
+<div class="progress-backdrop" id="loadingOverlay" hidden><div class="progress-card"><strong id="loadingTitle">Preparazione…</strong><div class="progress-track"><div class="progress-fill" id="loadingFill"></div></div><div class="small" id="loadingDetail">Elaborazione dati</div></div></div>
+<script>
+const $=id=>document.getElementById(id); const SEASON='2627';
+const LEAGUES=[{id:'ITA_1_serie-a',name:'Serie A'},{id:'ENG_1_premier-league',name:'Premier League'},{id:'ESP_1_la-liga',name:'La Liga'},{id:'GER_1_bundesliga',name:'Bundesliga'},{id:'FRA_1_ligue-1',name:'Ligue 1'},{id:'UEFA_1_champions-league',name:'Champions League'},{id:'UEFA_1_europa-league',name:'Europa League'}];
+const BASE='https://cdn.jsdelivr.net/gh/oladeeayo/open-matchday@master/data/';
+let fixtures=[],results=[],quoteRows=[],lastRows=[],leagueData=[],slip=[],trackedTickets=[],historicalOddsIndex={};
+let resultIndexes={byLeague:new Map(),byLeagueTeam:new Map(),byMatch:new Map(),byMatchLoose:new Map()},quoteIndex=new Map();
+let trackingDisplayLimit=20,bankHistoryLimit=30;
+let bankroll={initialCapital:0,weeklyRiskPct:5,weeklyPlannedBets:1};
+let preferences={theme:'system',notificationsEnabled:false,notificationMinProb:75,notificationMinOdds:1.30,lastRadarDay:'',lastOutcomeFingerprint:'',lastOutcomeDay:''};
+let cacheStats={hits:0,downloads:0,stale:0};
+function showLoading(title,detail='Elaborazione dati',percent=0){$('loadingTitle').textContent=title;$('loadingDetail').textContent=detail;$('loadingFill').style.width=Math.max(0,Math.min(100,percent))+'%';$('loadingOverlay').hidden=false;}
+function updateLoading(title,detail,percent){showLoading(title,detail,percent)}
+function hideLoading(){$('loadingOverlay').hidden=true}
+function yieldToUI(){return new Promise(resolve=>setTimeout(resolve,0))}
+function localISODate(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function addDaysISO(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return localISODate(d)}
+function weekEndISO(iso){const d=new Date(iso+'T12:00:00');const days=7-((d.getDay()+6)%7);d.setDate(d.getDate()+days-1);return localISODate(d)}
+function seasonFor(date){const value=String(date||'').slice(0,10);const d=new Date(value+'T12:00:00');if(!value||Number.isNaN(d.getTime()))throw new Error('Data non valida per individuare la stagione: '+value);const year=d.getFullYear(),month=d.getMonth()+1,start=month>=7?year:year-1;return String(start).slice(-2)+String(start+1).slice(-2)}
+
+const MARKET_DEFS=[
+ ['Over 1,5 gol','goals_over_1_5','goals',2,'over'],['Over 2,5 gol','goals_over_2_5','goals',3,'over'],['Under 3,5 gol','goals_under_3_5','goals',4,'under'],
+ ['Multigol 1-3','multigol_1_3','goals',null,'range',1,3],['Multigol 1-4','multigol_1_4','goals',null,'range',1,4],['Multigol 2-4','multigol_2_4','goals',null,'range',2,4],['Multigol 2-5','multigol_2_5','goals',null,'range',2,5],
+ ['Goal','btts_yes','goals',null,'btts'],['No Goal','btts_no','goals',null,'nobtts'],
+ ['1 casa','result_1','goals',null,'result'],['Pareggio X','result_x','goals',null,'result'],['2 trasferta','result_2','goals',null,'result'],['Doppia chance 1X','result_1x','goals',null,'result'],['Doppia chance X2','result_x2','goals',null,'result'],
+ ['Over 7,5 corner','corners_over_7_5','corners',8,'over'],['Over 8,5 corner','corners_over_8_5','corners',9,'over'],['Over 9,5 corner','corners_over_9_5','corners',10,'over'],['Over 10,5 corner','corners_over_10_5','corners',11,'over'],['Under 10,5 corner','corners_under_10_5','corners',11,'under'],
+ ['Over 2,5 cartellini','cards_over_2_5','cards',3,'over'],['Over 3,5 cartellini','cards_over_3_5','cards',4,'over'],['Over 4,5 cartellini','cards_over_4_5','cards',5,'over'],['Under 5,5 cartellini','cards_under_5_5','cards',6,'under']
+];
+function parseCSV(s){let out=[],row=[],v='',q=false; s=s.replace(/^\uFEFF/,'');for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++}else q=!q}else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);if(row.some(x=>x!==''))out.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(x=>x!==''))out.push(row);if(out.length<2)return[];let h=out.shift().map(x=>x.trim().toLowerCase());return out.map(a=>Object.fromEntries(h.map((k,i)=>[k,(a[i]||'').trim()])))}
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function num(v){let n=Number(String(v??'').replace(',','.'));return Number.isFinite(n)?n:null}
+function money(value){let n=Number(value);if(!Number.isFinite(n))return '—';return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n)}
+function poisson(lam,max=30){let a=[Math.exp(-lam)];for(let i=1;i<=max;i++)a[i]=a[i-1]*lam/i;let sum=a.reduce((x,y)=>x+y,0);return a.map(x=>x+(1-sum)/ (max+1))}
+function pOver(p,n){let s=0;for(let i=n;i<p.length;i++)s+=p[i];return Math.max(0,Math.min(1,s))}
+function pRange(p,a,b){let s=0;for(let i=a;i<=b&&i<p.length;i++)s+=p[i];return Math.max(0,Math.min(1,s))}
+function average(arr,key){let v=arr.map(x=>num(x[key])).filter(x=>x!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+function weightedMean(values){if(!values.length)return null;let den=0,numr=0;values.forEach((v,i)=>{let w=Math.pow(.88,values.length-1-i);numr+=v*w;den+=w});return den?numr/den:null}
+function blendedRecent(values){if(!values.length)return null;let last10=values.slice(-10),last5=values.slice(-5);let a=weightedMean(last10),b=weightedMean(last5);return a===null?b:b===null?a:.42*a+.58*b}
+function buildResultsIndexes(){
+ resultIndexes={byLeague:new Map(),byLeagueTeam:new Map(),byMatch:new Map(),byMatchLoose:new Map()};
+ for(const row of results){const lid=row.leagueId||row.league||'',date=String(row.date||'').slice(0,10);if(!date)continue;const a=resultIndexes.byLeague.get(lid)||[];a.push(row);resultIndexes.byLeague.set(lid,a);for(const team of [row.home,row.away]){const k=lid+'|'+norm(team),arr=resultIndexes.byLeagueTeam.get(k)||[];arr.push(row);resultIndexes.byLeagueTeam.set(k,arr);}const loose=[date,norm(row.home),norm(row.away)].join('|');resultIndexes.byMatchLoose.set(loose,row);resultIndexes.byMatch.set([lid,date,norm(row.home),norm(row.away)].join('|'),row);}
+ for(const arr of resultIndexes.byLeague.values())arr.sort((a,b)=>a.date.localeCompare(b.date));
+ for(const arr of resultIndexes.byLeagueTeam.values())arr.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function rowsBefore(arr,date){let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>1;if(arr[mid].date<date)lo=mid+1;else hi=mid;}return arr.slice(0,lo)}
+function lastRowsBefore(arr,date,limit=10){let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>1;if(arr[mid].date<date)lo=mid+1;else hi=mid;}return arr.slice(Math.max(0,lo-limit),lo)}
+function teamRecent(team,leagueId,date,leagueResults){let matches;if(resultIndexes.byLeagueTeam.size){matches=lastRowsBefore(resultIndexes.byLeagueTeam.get((leagueId||'')+'|'+norm(team))||[],date,10);}else{matches=leagueResults.filter(r=>(norm(r.home)===norm(team)||norm(r.away)===norm(team))&&r.date<date).sort((a,b)=>a.date.localeCompare(b.date)).slice(-10);}let scored=[],conceded=[],corners=[],cards=[],points=[],homeGF=[],homeGA=[],awayGF=[],awayGA=[];for(let r of matches){let home=norm(r.home)===norm(team);let gf=num(r[home?'ft_home':'ft_away']),ga=num(r[home?'ft_away':'ft_home']);if(gf!==null&&ga!==null){scored.push(gf);conceded.push(ga);if(home){homeGF.push(gf);homeGA.push(ga)}else{awayGF.push(gf);awayGA.push(ga)}points.push(gf>ga?3:gf===ga?1:0)}let c=num(r[home?'home_corners':'away_corners']),ca=num(r[home?'away_corners':'home_corners']);if(c!==null&&ca!==null)corners.push(c+ca);let y=num(r[home?'home_yellow':'away_yellow']),ya=num(r[home?'away_yellow':'home_yellow']),red=num(r[home?'home_red':'away_red']),reda=num(r[home?'away_red':'home_red']);if(y!==null&&ya!==null)cards.push(y+ya+(red||0)+(reda||0))}let p5=points.slice(-5),p10=points;return {n:scored.length,gf:blendedRecent(scored),ga:blendedRecent(conceded),gf5:weightedMean(scored.slice(-5)),ga5:weightedMean(conceded.slice(-5)),points5:p5.reduce((a,b)=>a+b,0),points10:p10.reduce((a,b)=>a+b,0),form5:p5.length?p5.reduce((a,b)=>a+b,0)/(p5.length*3):null,form10:p10.length?p10.reduce((a,b)=>a+b,0)/(p10.length*3):null,home:{n:homeGF.length,gf:blendedRecent(homeGF),ga:blendedRecent(homeGA)},away:{n:awayGF.length,gf:blendedRecent(awayGF),ga:blendedRecent(awayGA)},corners:blendedRecent(corners),cards:blendedRecent(cards)}}
+function shrink(venue,overall,n){if(venue===null)return overall;if(overall===null)return venue;let w=n/(n+5);return venue*w+overall*(1-w)}
+function safeRatio(value,base){return value!==null&&base>0?Math.max(.55,Math.min(1.65,value/base)):1}
+function statsFor(f,rs){let leagueList=resultIndexes.byLeague.get(f.leagueId||'')||rs,prior=rowsBefore(leagueList,f.date),h=teamRecent(f.home,f.leagueId,f.date,prior),a=teamRecent(f.away,f.leagueId,f.date,prior);let leagueHome=average(prior,'ft_home')??1.45,leagueAway=average(prior,'ft_away')??1.15;let hGF=shrink(h.home.gf,h.gf,h.home.n),hGA=shrink(h.home.ga,h.ga,h.home.n),aGF=shrink(a.away.gf,a.gf,a.away.n),aGA=shrink(a.away.ga,a.ga,a.away.n);let lh=leagueHome*safeRatio(hGF,leagueHome)*safeRatio(aGA,leagueHome);let la=leagueAway*safeRatio(aGF,leagueAway)*safeRatio(hGA,leagueAway);let cVals=[h.corners,a.corners].filter(x=>x!==null),kVals=[h.cards,a.cards].filter(x=>x!==null);let samples=Math.min(h.n,a.n);let confidence=Math.round(Math.min(1,samples/8)*100);return {h,a,lh:Math.max(.15,Math.min(4.5,lh)),la:Math.max(.15,Math.min(4.5,la)),lc:cVals.length?cVals.reduce((x,y)=>x+y,0)/cVals.length:null,ly:kVals.length?kVals.reduce((x,y)=>x+y,0)/kVals.length:null,leagueHome,leagueAway,confidence,sampleH:h.n,sampleA:a.n}}
+function probabilities(f){let s=f.stats;if(!s)return{};let gh=poisson(s.lh),ga=poisson(s.la),gt=poisson(s.lh+s.la),gc=s.lc!==null?poisson(s.lc):null,gy=s.ly!==null?poisson(s.ly):null;let btts=0,winH=0,draw=0,winA=0;for(let i=0;i<gh.length;i++)for(let j=0;j<ga.length;j++){if(i>0&&j>0)btts+=gh[i]*ga[j];if(i>j)winH+=gh[i]*ga[j];else if(i===j)draw+=gh[i]*ga[j];else winA+=gh[i]*ga[j]}let p={result_1:winH,result_x:draw,result_2:winA,result_1x:winH+draw,result_x2:winA+draw,goals_over_1_5:pOver(gt,2),goals_over_2_5:pOver(gt,3),goals_under_3_5:1-pOver(gt,4),btts_yes:btts,btts_no:1-btts};for(let m of MARKET_DEFS){if(m[2]==='goals'&&m[4]==='range')p[m[1]]=pRange(gt,m[5],m[6]);if(m[2]==='corners'&&gc)p[m[1]]=m[4]==='over'?pOver(gc,m[3]):1-pOver(gc,m[3]);if(m[2]==='cards'&&gy)p[m[1]]=m[4]==='over'?pOver(gy,m[3]):1-pOver(gy,m[3]);}return p}
+function oddsKeyForMarket(market,selection='',line=''){let raw=String(market||'').toLowerCase(),n=norm(raw),sel=norm(selection),ln=String(line||'').replace(',','.');let map={'1':'result_1','home':'result_1','h':'result_1','x':'result_x','draw':'result_x','d':'result_x','2':'result_2','away':'result_2','a':'result_2','1x':'result_1x','x2':'result_x2','over15':'goals_over_1_5','over1.5':'goals_over_1_5','over25':'goals_over_2_5','over2.5':'goals_over_2_5','under35':'goals_under_3_5','under3.5':'goals_under_3_5','btts':'btts_yes','gg':'btts_yes','ng':'btts_no','multigol1_3':'multigol_1_3','multigol1_4':'multigol_1_4','multigol2_4':'multigol_2_4','multigol2_5':'multigol_2_5','cornerover9_5':'corners_over_9_5','cardsover3_5':'cards_over_3_5'};if(map[n])return map[n];let v=Number(ln);if(/corner/.test(n)&&Number.isFinite(v))return `corners_${sel==='over'?'over':'under'}_${String(v).replace('.','_')}`;if(/card|booking/.test(n)&&Number.isFinite(v))return `cards_${sel==='over'?'over':'under'}_${String(v).replace('.','_')}`;if(/total|goal|overunder|goals/.test(n)&&Number.isFinite(v))return `goals_${sel==='over'?'over':'under'}_${String(v).replace('.','_')}`;if(/multigoal/.test(n)){let m=raw.match(/(\d+)\s*[-–]\s*(\d+)/);if(m)return `multigol_${m[1]}_${m[2]}`}return n}
+function oddsValue(q,key){let aliases={result_1:['home_odds','odds_home','home','home_win','1'],result_x:['draw_odds','odds_draw','draw','odds_x','x'],result_2:['away_odds','odds_away','away','away_win','2'],result_1x:['odds_1x','home_or_draw'],result_x2:['odds_x2','draw_or_away'],goals_over_1_5:['over_1_5','odds_over_1_5'],goals_over_2_5:['over_2_5','odds_over_2_5'],goals_under_3_5:['under_3_5','odds_under_3_5'],btts_yes:['btts_yes','yes_odds','gg_odds'],btts_no:['btts_no','no_odds','ng_odds']};let direct=num(q[key]||q['best_'+key]||q[key+'_best']);if(direct>1)return direct;for(let a of (aliases[key]||[])){let v=num(q[a]);if(v>1)return v}let mk=oddsKeyForMarket(q.market||q.market_name||q.bet_type||q.market_key,q.selection||q.outcome||q.name,q.point||q.line||q.handicap||q.total);if(mk===key){let x=num(q.odds||q.price||q.best_odds||q.odds_best||q.decimal_odds||q.best_price);if(x>1)return x}return null}
+function buildQuoteIndex(){quoteIndex=new Map();for(const q of quoteRows){const date=String(q.date||'').slice(0,10),home=q.home||q.home_team||q.team_home,away=q.away||q.away_team||q.team_away;if(!date||!home||!away)continue;const id=[q.leagueId||q.league||'',date,norm(home),norm(away)].join('|');const arr=quoteIndex.get(id)||[];arr.push(q);quoteIndex.set(id,arr);}}
+function findOdds(f,key){const exact=[f.leagueId||f.league||'',f.date,norm(f.home),norm(f.away)].join('|');const broad=['',f.date,norm(f.home),norm(f.away)].join('|');const candidates=[...(quoteIndex.get(exact)||[]),...(quoteIndex.get(broad)||[])];for(let q of candidates){let x=oddsValue(q,key);if(x!==null)return x}return null}
+function median(vals){let a=vals.filter(x=>Number.isFinite(x)&&x>1).sort((x,y)=>x-y);if(!a.length)return null;let m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function buildHistoricalOddsIndex(){historicalOddsIndex={};let grouped=new Map();for(let q of quoteRows){let date=String(q.date||'').slice(0,10),home=q.home||q.home_team||q.team_home,away=q.away||q.away_team||q.team_away;if(!date||!home||!away)continue;let id=[q.leagueId||q.league||'',date,norm(home),norm(away)].join('|');if(!grouped.has(id))grouped.set(id,{date,home,away,leagueId:q.leagueId||'',league:q.league||'',rows:[]});grouped.get(id).rows.push(q)}
+for(let g of grouped.values()){let histFixture={date:g.date,home:g.home,away:g.away,leagueId:g.leagueId};histFixture.stats=statsFor(histFixture,results);let ps=probabilities(histFixture);for(let m of MARKET_DEFS){let p=ps[m[1]];if(p===undefined||p===null)continue;let price=null;for(let q of g.rows){price=oddsValue(q,m[1]);if(price!==null)break}if(price===null)continue;let k=[g.leagueId,m[1]].join('|');(historicalOddsIndex[k]??=[]).push({date:g.date,p,odds:price})}}
+ Object.values(historicalOddsIndex).forEach(arr=>arr.sort((a,b)=>a.date.localeCompare(b.date)));
+}
+function estimateHistoricalOdds(f,key,p){let all=historicalOddsIndex[[f.leagueId||'',key].join('|')]||[];let prior=rowsBefore(all,f.date);if(prior.length<8)return {odds:null,n:prior.length,method:'campione storico insufficiente'};let near=prior.filter(x=>Math.abs(x.p-p)<=.06);let method='stesso campionato/mercato, probabilità ±6 punti';if(near.length<5){near=prior.filter(x=>Math.abs(x.p-p)<=.12);method='stesso campionato/mercato, probabilità ±12 punti'}if(near.length<5){return {odds:null,n:near.length,method:'pochi casi comparabili'}}return {odds:median(near.map(x=>x.odds)),n:near.length,method}}
+function slipMatchKey(x){return String(x.date||'')+'|'+norm(x.match||'')}
+function addSlipSelection(x){
+ if(!x||!(x.pass||x.estimatedCandidate))return false;
+ let key=slipMatchKey(x),existing=slip.find(s=>slipMatchKey(s)===key);
+ if(existing){if(existing.id===x.id){$('slipNote').textContent='Questa selezione è già presente nella schedina.'}else{$('slipNote').textContent='Partita già presente: è consentito un solo esito per partita. Rimuovi prima quello attuale per sostituirlo.'}return false}
+ let estimated=!!x.estimatedCandidate&&!x.pass,chosenOdds=estimated?x.histOdds:x.odds;
+ if(!(chosenOdds>1)){$('slipNote').textContent='Quota non valida: impossibile aggiungere la selezione.';return false}
+ slip.push({...x,isEstimated:estimated,odds:chosenOdds});return true;
+}
+function calcRows(){let minP=num($('minProb').value)/100,minO=num($('minOdds').value),rows=[];for(let f of fixtures){let ps=probabilities(f);for(let m of MARKET_DEFS){let p=ps[m[1]],odds=p===undefined||p===null?null:findOdds(f,m[1]),fair=p>0?1/p:null,hist=p!==undefined&&p!==null?estimateHistoricalOdds(f,m[1],p):{odds:null,n:0,method:'statistiche insufficienti'},histOdds=hist.odds,impliedP=odds!==null?1/odds:null,edge=impliedP!==null&&p!==undefined&&p!==null?p-impliedP:null,ev=odds!==null&&p!==undefined&&p!==null?p*odds-1:null,reasons=[];if(p===undefined||p===null){reasons.push(m[2]==='corners'?'statistiche corner insufficienti':m[2]==='cards'?'statistiche cartellini insufficienti':'statistiche insufficienti')}else if(p<minP)reasons.push(`probabilità ${(p*100).toFixed(1)}% sotto ${$('minProb').value}%`);if(odds===null)reasons.push('quota reale mancante');else if(odds<minO)reasons.push(`quota ${odds.toFixed(2)} sotto ${minO.toFixed(2)}`);let pass=p!==undefined&&p!==null&&odds!==null&&p>=minP&&odds>=minO;let estimatedCandidate=p!==undefined&&p!==null&&odds===null&&histOdds!==null&&p>=minP&&histOdds>=minO;let estimatedEdge=histOdds!==null&&p!==undefined&&p!==null?p-1/histOdds:null;rows.push({id:[f.date,f.home,f.away,m[1]].join('|'),date:f.date,home:f.home,away:f.away,league:f.league,leagueId:f.leagueId,match:f.home+' – '+f.away,market:m[0],marketKey:m[1],marketType:m[2],p:p??null,odds,fair,histOdds,histN:hist.n,histMethod:hist.method,impliedP,edge,ev,estimatedEdge,pass,estimatedCandidate,hasOdds:odds!==null,reasons})}}
+rows.sort((a,b)=>(b.pass-a.pass)||(b.estimatedCandidate-a.estimatedCandidate)||((b.ev??-99)-(a.ev??-99)));lastRows=rows;slip=slip.map(s=>{let r=rows.find(x=>x.id===s.id);if(!r)return null;if(r.pass)return {...r,isEstimated:false,odds:r.odds};if(s.isEstimated&&r.estimatedCandidate)return {...r,isEstimated:true,odds:r.histOdds};return null}).filter(Boolean);renderRows();renderSlip();}
+function renderRows(){
+ const candidates=lastRows.filter(x=>x.pass||x.estimatedCandidate);
+ const filteredOut=lastRows.filter(x=>!x.pass&&!x.estimatedCandidate);
+ const rowHtml=x=>{
+  const sameMatch=slip.find(s=>slipMatchKey(s)===slipMatchKey(x));
+  const status=x.pass
+   ? '<span class="tag">IDONEA</span>'
+   : x.estimatedCandidate
+    ? '<span class="tag wait">QUOTA STIMATA</span>'
+    : '<span class="tag out">FUORI FILTRO</span>';
+  const add=(x.pass||x.estimatedCandidate)
+   ? (sameMatch
+      ? (sameMatch.id===x.id?'<span class="tag">IN SCHEDINA</span>':'<span class="tag wait">PARTITA GIÀ PRESENTE</span>')
+      : `<button class="btn selection-add" data-add-slip="${esc(x.id)}" type="button">${x.estimatedCandidate&&!x.pass?'Aggiungi stimata':'Aggiungi'}</button>`)
+   : '<span class="small">Non aggiungibile</span>';
+  const probability=x.p===null||x.p===undefined?'—':(x.p*100).toFixed(1)+'%';
+  const shownOdds=x.pass?x.odds:x.histOdds;
+  const oddsText=shownOdds!==null&&shownOdds!==undefined?Number(shownOdds).toFixed(2):'—';
+  const oddsLabel=x.pass?'Quota':'Quota storica*';
+  const fairText=x.fair!==null&&x.fair!==undefined?Number(x.fair).toFixed(2):'—';
+  const histText=x.histOdds!==null&&x.histOdds!==undefined?Number(x.histOdds).toFixed(2):'—';
+  const edgeText=x.edge!==null&&x.edge!==undefined?(x.edge*100).toFixed(1)+' punti':x.estimatedEdge!==null&&x.estimatedEdge!==undefined?(x.estimatedEdge*100).toFixed(1)+' punti*':'—';
+  const evText=x.ev===null||x.ev===undefined?'—':(x.ev*100).toFixed(1)+'%';
+  const historyNote=x.histOdds!==null&&x.histOdds!==undefined?`${Number(x.histOdds).toFixed(2)} · ${Number(x.histN||0)} casi · ${esc(x.histMethod||'dato storico')}`:'Non disponibile';
+  const filterReason=x.reasons&&x.reasons.length?esc(x.reasons.join(' · ')):'La selezione non supera le soglie impostate.';
+  const details=`<details class="selection-details"><summary>Altri dati e motivazione</summary><div class="selection-detail-grid"><span>Data: <b>${esc(formatDay(x.date))}</b></span><span>Campionato: <b>${esc(x.league||'—')}</b></span><span>Quota equa teorica: <b>${fairText}</b></span><span>Quota storica: <b>${historyNote}</b></span><span>Scarto probabilità implicita: <b>${edgeText}</b></span><span>Valore atteso (EV): <b>${evText}</b></span>${!x.pass&&!x.estimatedCandidate?`<span class="selection-reason">Motivo: ${filterReason}</span>`:''}${x.estimatedCandidate&&!x.pass?'<span class="selection-reason">*Quota stimata su dati storici: non è una quota offerta da un bookmaker e va verificata.</span>':''}</div></details>`;
+  return `<article class="selection-card">
+   <div class="selection-card-head"><div class="selection-card-main"><strong>${esc(x.match)}</strong><span>${esc(formatDay(x.date))} · ${esc(x.league||'')}</span></div><div class="selection-card-status">${status}</div></div>
+   <div class="selection-card-market">${esc(x.market)}</div>
+   <div class="selection-card-bottom"><div class="selection-card-metrics"><div class="selection-card-metric"><span>Probabilità</span><b>${probability}</b></div><div class="selection-card-metric"><span>${oddsLabel}</span><b>${oddsText}</b></div></div><div class="selection-card-action">${add}</div></div>
+   ${details}
+  </article>`;
+ };
+ const candidateLimit=250,outLimit=120;
+ $('results').innerHTML=candidates.length?candidates.slice(0,candidateLimit).map(rowHtml).join('')+(candidates.length>candidateLimit?`<div class="notice">Mostrate le prime ${candidateLimit} selezioni su ${candidates.length}. Restringi i filtri per alleggerire la schermata.</div>`:''):'<div class="empty">Nessuna selezione idonea o opportunità stimata con i filtri attuali.</div>';
+ $('filteredOutResults').innerHTML=filteredOut.length?filteredOut.slice(0,outLimit).map(rowHtml).join('')+(filteredOut.length>outLimit?`<div class="notice">Mostrate le prime ${outLimit} voci su ${filteredOut.length} fuori filtro.</div>`:''):'<div class="empty">Non ci sono esiti fuori filtro.</div>';
+ $('outFilterCount').textContent=filteredOut.length;
+ document.querySelectorAll('[data-add-slip]').forEach(b=>b.onclick=()=>{let x=lastRows.find(r=>r.id===b.dataset.addSlip);if(addSlipSelection(x)){renderRows();renderSlip()}});
+}
+function calcSlipFinance(){
+ let stakeValue=num($('stakeAmount').value),stake=stakeValue!==null&&stakeValue>0?stakeValue:null;
+ let total=slip.length?slip.reduce((a,x)=>a*x.odds,1):0;
+ let prob=slip.length?slip.reduce((a,x)=>a*x.p,1):0;
+ let hasEstimated=slip.some(x=>x.isEstimated);
+ if(!slip.length){$('grossPayout').textContent='—';$('netWin').textContent='—';$('expectedValue').textContent='—';$('expectedRoi').textContent='—';}
+ else if(stake===null){$('grossPayout').textContent='Inserisci la puntata';$('netWin').textContent='Inserisci la puntata';$('expectedValue').textContent='Inserisci la puntata';$('expectedRoi').textContent='—';}
+ else{
+  let gross=stake*total,net=gross-stake,ev=prob*gross-stake,roi=ev/stake;
+  $('grossPayout').textContent=money(gross);
+  $('netWin').textContent=money(net);
+  $('expectedValue').textContent=money(ev);
+  $('expectedRoi').textContent=(roi*100).toFixed(2)+'%';
+  $('expectedValue').style.color=ev>=0?'var(--green)':'var(--red)';
+  $('expectedRoi').style.color=roi>=0?'var(--green)':'var(--red)';
+ }
+ $('slipNote').textContent=hasEstimated?'ATTENZIONE: la schedina contiene quote stimate. Totale, incasso ed EV sono simulazioni; verifica e sostituisci ogni quota con il prezzo effettivamente offerto da Better prima di giocare. È ammesso un solo esito per partita.':'È ammesso un solo esito per partita. La probabilità combinata è indicativa e presume indipendenza tra eventi: può risultare poco affidabile per selezioni correlate.';
+}
+function renderSlip(){
+ const body=$('slipRows');
+ if(!slip.length){
+  body.innerHTML='<div class="empty">Nessuna selezione in schedina. Aggiungi un esito con quota reale o un’opportunità stimata.</div>';
+ }else{
+  body.innerHTML=slip.map((x,i)=>{
+   const probability=(Number(x.p||0)*100).toFixed(1);
+   const quoteType=x.isEstimated?'STIMATA · DA VERIFICARE':'REALE · DA RICONFERMARE';
+   return `<article class="slip-item">
+    <div class="slip-item-main">
+     <div class="slip-item-top"><b class="slip-match">${esc(x.match)}</b><span class="slip-odds">${Number(x.odds).toFixed(2)}</span></div>
+     <div class="slip-item-market">${esc(x.market)} <span>· ${probability}% di probabilità stimata</span></div>
+     <div class="slip-item-sub">${esc(formatDay(x.date)+' · '+(x.league||''))}</div>
+     <details class="slip-item-details"><summary>Altri dettagli</summary><div class="slip-detail-grid"><span>Probabilità stimata: <b>${probability}%</b></span><span>Quota: <b>${quoteType}</b></span></div></details>
+    </div>
+    <button class="slip-remove" type="button" data-remove-slip="${i}" aria-label="Rimuovi ${esc(x.match)}" title="Rimuovi selezione">×</button>
+   </article>`;
+  }).join('');
+  document.querySelectorAll('[data-remove-slip]').forEach(b=>b.onclick=()=>{slip.splice(Number(b.dataset.removeSlip),1);renderRows();renderSlip()});
+ }
+ let total=slip.reduce((a,x)=>a*x.odds,1),prob=slip.reduce((a,x)=>a*x.p,1);
+ $('slipCount').textContent=slip.length;
+ $('slipOdds').textContent=slip.length?total.toFixed(2):'—';
+ $('slipProb').textContent=slip.length?(prob*100).toFixed(2)+'%':'—';
+ calcSlipFinance();
+}
+function copySlip(){if(!slip.length){alert('Aggiungi almeno una selezione alla schedina.');return}let total=slip.reduce((a,x)=>a*x.odds,1),stakeValue=num($('stakeAmount').value),stake=stakeValue!==null&&stakeValue>0?stakeValue:null,gross=stake===null?null:stake*total,prob=slip.reduce((a,x)=>a*x.p,1),hasEstimated=slip.some(x=>x.isEstimated),lines=['FOOTBALL EDGE - SCHEDINA DI LAVORO','',...slip.map((x,i)=>`${i+1}. ${x.match} | ${x.market} | Quota ${x.odds.toFixed(2)} (${x.isEstimated?'STIMATA - DA VERIFICARE':'REALE - DA RICONFERMARE'}) | Prob. stimata ${(x.p*100).toFixed(1)}%`),'',`Numero selezioni: ${slip.length}`,`Quota totale ${hasEstimated?'SIMULATA':'indicativa'}: ${total.toFixed(2)}`,`Probabilità combinata teorica: ${(prob*100).toFixed(2)}%`,`Puntata: ${stake===null?'non inserita':money(stake)}`,`Incasso lordo ${hasEstimated?'SIMULATO':'indicativo'}: ${gross===null?'non calcolabile':money(gross)}`,hasEstimated?'ATTENZIONE: una o più quote sono stimate e non costituiscono prezzi offerti da un bookmaker.':'Verificare tutte le quote prima della conferma.','Regola Football Edge: massimo un esito per partita.'];let txt=lines.join('\n');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>$('slipNote').textContent='Schedina copiata. Le quote stimate sono marcate come tali.').catch(()=>fallbackCopy(txt));else fallbackCopy(txt)}
+function printLottomatica(){
+ if(!slip.length){alert('Aggiungi almeno una selezione alla schedina.');return}
+ let total=slip.reduce((a,x)=>a*x.odds,1),
+     prob=slip.reduce((a,x)=>a*x.p,1),
+     stakeValue=num($('stakeAmount').value),
+     stake=stakeValue!==null&&stakeValue>0?stakeValue:null,
+     gross=stake===null?null:stake*total,
+     net=gross===null?null:gross-stake,
+     expectedValue=gross===null?null:prob*gross-stake,
+     roi=expectedValue===null||stake===null?null:expectedValue/stake,
+     stamp=new Date().toLocaleString('it-IT'),
+     hasEstimated=slip.some(x=>x.isEstimated),
+     rows=slip.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(formatDay(x.date))}</td><td>${esc(x.league)}</td><td><b>${esc(x.match)}</b></td><td>${esc(x.market)}</td><td><b>${(x.p*100).toFixed(1)}%</b></td><td>${x.odds.toFixed(2)}</td><td>${x.isEstimated?'STIMATA':'REALE'}</td></tr>`).join('');
+ let html=`<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Football Edge - Riepilogo schedina</title>
+ <style>
+ body{font:13px Arial,sans-serif;color:#111;margin:24px}
+ h1{font-size:19px;margin:0 0 5px}
+ p{font-size:11px;color:#444}
+ table{width:100%;border-collapse:collapse;margin:16px 0}
+ th,td{border:1px solid #bbb;padding:6px;text-align:left;font-size:10px}
+ th{background:#eee}
+ .summary{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:10px;margin:16px 0}
+ .metric{border:1px solid #bbb;border-radius:6px;padding:10px}
+ .metric span{display:block;font-size:10px;color:#555;margin-bottom:5px}
+ .metric strong{display:block;font-size:16px}
+ .warning{border:1px solid #b77;padding:10px;background:#fff8ee;margin-top:16px;font-size:11px;line-height:1.45}
+ @media(max-width:700px){.summary{grid-template-columns:repeat(2,minmax(130px,1fr))}}
+ @media print{button{display:none}body{margin:12mm}}
+ 
+/* Football Edge 1.8.6 - settings, bankroll, progress, themes */
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--txt);font-size:20px;cursor:pointer}
+.page-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.page-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.page-tab{font-size:10px;padding:7px 2px}}
+.search-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:9px}
+.search-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.search-actions .btn{width:100%;min-width:0}
+.date-validation{grid-column:1/-1;min-height:17px;color:var(--red);font-size:11px}
+@media(max-width:760px){.search-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.search-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.search-actions #loadOnline{grid-column:span 2}.date-validation{grid-column:1/-1}}
+.modal-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(2,7,17,.78);display:grid;place-items:center;padding:15px;overflow:auto}
+.modal-card{width:min(650px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 20px 70px rgba(0,0,0,.4)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.modal-head h2{margin:0;font-size:17px}
+.settings-section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.settings-section h3{margin:0 0 8px;font-size:13px}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(max-width:520px){.settings-grid{grid-template-columns:1fr}}
+.progress-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(4,10,22,.78);display:grid;place-items:center;padding:18px}
+.progress-card{width:min(390px,100%);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+.progress-track{height:9px;border-radius:20px;background:var(--panel2);overflow:hidden;margin:12px 0 7px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2c9b70,#72b5ff);transition:width .18s ease}
+.bank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0}
+.bank-metric{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}
+.bank-metric span{display:block;color:var(--muted);font-size:10px}
+.bank-metric strong{display:block;font-size:18px;margin-top:4px;overflow-wrap:anywhere}
+.bank-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end}
+.bank-history{display:grid;gap:8px;margin-top:10px}
+.bank-entry{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel2);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.bank-entry strong{font-size:12px}.bank-entry small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.bank-state{font-size:10px;font-weight:700;color:var(--amber)}.bank-state.won{color:var(--green)}.bank-state.lost{color:var(--red)}
+@media(max-width:760px){.bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bank-metric strong{font-size:16px}.bank-form{grid-template-columns:repeat(2,minmax(0,1fr))}.bank-form .btn{grid-column:1/-1}.bank-entry{align-items:flex-start}}
+.notice{padding:9px 11px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:11px;line-height:1.45;background:var(--panel2)}
+.warning-box{border-color:#8a6930;color:var(--amber)}
+.danger-box{border-color:#85434c;color:var(--red)}
+[data-theme="light"]{color-scheme:light;--bg:#f2f5fa;--panel:#ffffff;--panel2:#edf2f8;--line:#d5deea;--txt:#172337;--muted:#607087;--green:#148453;--amber:#9a6500;--red:#c13a4a;--blue:#245fb4}
+[data-theme="light"] body{background:radial-gradient(ellipse at 15% 0%,#dce8f8 0,transparent 42%),var(--bg);color:var(--txt)}
+[data-theme="light"] .panel,[data-theme="light"] .metric,[data-theme="light"] .modal-card,[data-theme="light"] .progress-card{background:#fff;border-color:var(--line)}
+[data-theme="light"] .page-tabs,[data-theme="light"] .slip-total,[data-theme="light"] .selection-card,[data-theme="light"] .tracking-ticket,[data-theme="light"] .track-pick,[data-theme="light"] .track-metric,[data-theme="light"] .slip-item,[data-theme="light"] .bank-metric,[data-theme="light"] .bank-entry,[data-theme="light"] .notice{background:#edf2f8;border-color:var(--line)}
+[data-theme="light"] .page-tab.active{background:#dce8f8;color:#173b70;border-color:#aec6e8}
+[data-theme="light"] .field input,[data-theme="light"] .field select,[data-theme="light"] .track-status-select{background:#fff;color:#172337;border-color:#c8d3e2}
+[data-theme="light"] th{background:#e8eef6;color:#4f6077}
+[data-theme="light"] .statcontent{background:#f4f7fb;color:#506078;border-color:#d5deea}
+[data-theme="light"] .statcontent .stat-section-title,[data-theme="light"] .statteam b,[data-theme="light"] .statline b{color:#172337}
+[data-theme="light"] #results tr,[data-theme="light"] #filteredOutResults tr,[data-theme="light"] #slipRows tr,[data-theme="light"] #fixturesView>tr{background:#fff;border-color:#d5deea}
+[data-theme="light"] .selection-card-market,[data-theme="light"] .slip-item-market{color:#27384f}
+[data-theme="light"] .selection-add,[data-theme="light"] .btn{color:#172337}
+[data-theme="light"] .btn.primary{color:#fff}
+[data-theme="light"] .icon-btn{background:#fff;color:#172337}
+
+</style></head><body>
+ <h1>Riepilogo schedina</h1>
+ <p>Preparato il ${stamp}. Massimo un esito per partita.</p>
+ <table><thead><tr><th>#</th><th>Giorno</th><th>Campionato</th><th>Partita</th><th>Mercato / esito</th><th>Probabilità esito</th><th>Quota</th><th>Tipo</th></tr></thead><tbody>${rows}</tbody></table>
+ <div class="summary">
+  <div class="metric"><span>Selezioni</span><strong>${slip.length}</strong></div>
+  <div class="metric"><span>Quota totale ${hasEstimated?'simulata':'indicativa'}</span><strong>${total.toFixed(2)}</strong></div>
+  <div class="metric"><span>Probabilità combinata teorica</span><strong>${(prob*100).toFixed(2)}%</strong></div>
+  <div class="metric"><span>Puntata</span><strong>${stake===null?'Non inserita':money(stake)}</strong></div>
+  <div class="metric"><span>Incasso lordo previsto ${hasEstimated?'(simulato)':''}</span><strong>${gross===null?'Inserire la puntata':money(gross)}</strong></div>
+  <div class="metric"><span>Utile netto se vinci ${hasEstimated?'(simulato)':''}</span><strong>${net===null?'—':money(net)}</strong></div>
+  <div class="metric"><span>Valore atteso ${hasEstimated?'(simulato)':''}</span><strong>${expectedValue===null?'—':money(expectedValue)}</strong></div>
+  <div class="metric"><span>Rendimento atteso ${hasEstimated?'(simulato)':''}</span><strong>${roi===null?'—':(roi*100).toFixed(2)+'%'}</strong></div>
+ </div>
+ <p>Generato con Football Edge by luca3193</p>
+ <button onclick="window.print()">Stampa</button>
+ </body></html>`;
+ if(window.FootballEdgeNative&&typeof FootballEdgeNative.printHtml==='function'){
+  html=html.replace(/<button[^>]*>Stampa<\/button>/i,'');
+  FootballEdgeNative.printHtml(html);
+  return;
+ }
+ let w=window.open('','_blank');
+ if(!w){$('slipNote').textContent='Popup bloccato: consenti le finestre popup per stampare il riepilogo.';return}
+ w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),350)
+}
+function fallbackCopy(txt){let t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');$('slipNote').textContent='Schedina copiata negli appunti.'}catch(e){$('slipNote').textContent='Copia non disponibile: seleziona e copia il testo manualmente.'}t.remove()}
+function decodeHtmlEntities(value){
+ let s=String(value??'');
+ const named={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',middot:'·'};
+ for(let pass=0;pass<3;pass++){
+  const before=s;
+  s=s.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi,(entity,dec,hex,name)=>{
+   if(dec||hex){
+    const cp=dec?Number(dec):parseInt(hex,16);
+    if(!Number.isInteger(cp)||cp<0||cp>0x10ffff||(cp>=0xd800&&cp<=0xdfff))return entity;
+    try{return String.fromCodePoint(cp)}catch(e){return entity}
+   }
+   return Object.prototype.hasOwnProperty.call(named,String(name||'').toLowerCase())
+    ? named[String(name).toLowerCase()] : entity;
+  });
+  if(s===before)break;
+ }
+ return s;
+}
+function esc(s){
+ return decodeHtmlEntities(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatDay(value){if(!value)return '—';let v=String(value).slice(0,10);let m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:v}
+function statNumber(value, decimals=1){
+ if(value===null||value===undefined||value===''||!Number.isFinite(Number(value)))return '—';
+ return Number(value).toFixed(decimals);
+}
+function renderFixtures(){
+ let from=$('dateFrom').value,to=$('dateTo').value;
+ let view=fixtures.filter(f=>f.date>=from&&f.date<=to);
+ const table=(rows,head,roles=['CASA','TRASFERTA'])=>`<table class="match-stat-table"><thead><tr><th>STATISTICA</th><th><span class="stat-team-name">${esc(head[0])}</span><small class="stat-team-role">${esc(roles[0])}</small></th><th><span class="stat-team-name">${esc(head[1])}</span><small class="stat-team-role">${esc(roles[1])}</small></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`;
+ const oneColumnTable=rows=>`<table class="match-stat-table"><thead><tr><th>Stima</th><th>Valore</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`;
+ const pointsLabel=(team,count)=>{
+  const n=Math.min(count,team.n||0),points=count===5?(team.points5||0):(team.points10||0);
+  return n?`${points} su ${n*3} punti · ${n} gare`:'—';
+ };
+ $('fixturesView').innerHTML=view.length?view.map(f=>{
+  let st=f.stats||{},h=st.h||{},a=st.a||{};
+  let recentRows=[
+   ['Punti nelle ultime 5 partite',pointsLabel(h,5),pointsLabel(a,5)],
+   ['Punti nelle ultime 10 partite',pointsLabel(h,10),pointsLabel(a,10)],
+   ['Gol segnati per partita',statNumber(h.gf,2),statNumber(a.gf,2)],
+   ['Gol subiti per partita',statNumber(h.ga,2),statNumber(a.ga,2)]
+  ];
+  let venueRows=[
+   ['Gol segnati per partita',statNumber(h.home?.gf,2),statNumber(a.away?.gf,2)],
+   ['Gol subiti per partita',statNumber(h.home?.ga,2),statNumber(a.away?.ga,2)],
+   ['Partite nel confronto',statNumber(h.home?.n,0),statNumber(a.away?.n,0)]
+  ];
+  let otherRows=[
+   ['Corner totali medi nelle partite',statNumber(h.corners,2),statNumber(a.corners,2)],
+   ['Cartellini medi nelle partite',statNumber(h.cards,2),statNumber(a.cards,2)]
+  ];
+  let modelRows=[
+   ['Gol stimati per '+esc(f.home),statNumber(st.lh,2)],
+   ['Gol stimati per '+esc(f.away),statNumber(st.la,2)],
+   ['Corner totali stimati',statNumber(st.lc,2)],
+   ['Cartellini totali stimati',statNumber(st.ly,2)],
+   ['Partite storiche analizzate',`${statNumber(st.sampleH,0)} per la squadra di casa · ${statNumber(st.sampleA,0)} per quella ospite`]
+  ];
+  let q=quoteRows.some(x=>norm(x.home)===norm(f.home)&&norm(x.away)===norm(f.away)&&(!x.date||x.date===f.date))?'Quote storiche associate':'Nessuna quota abbinata';
+  return `<tr><td><b>${esc(formatDay(f.date))}</b></td><td>${esc(f.time||'—')}</td><td>${esc(f.league)}</td><td><b>${esc(f.home)} - ${esc(f.away)}</b></td><td><details class="statdrop"><summary>Apri confronto semplice</summary><div class="statcontent"><div class="stat-section-title">1. Forma recente: nome squadra sopra ogni colonna</div>${table(recentRows,[f.home,f.away])}<div class="stat-explain">I punti: 3 per una vittoria e 1 per un pareggio. Il massimo è 15 nelle ultime 5 gare e 30 nelle ultime 10: più punti significa forma migliore. Gol segnati: più alto è meglio per l’attacco. Gol subiti: più basso è meglio per la difesa.</div><div class="stat-section-title">2. Rendimento: squadra di casa e squadra in trasferta</div>${table(venueRows,[f.home,f.away],['IN CASA','FUORI CASA'])}<div class="stat-section-title">3. Corner e cartellini</div>${table(otherRows,[f.home,f.away])}<div class="stat-section-title">4. Cosa prevede il modello per questa partita</div>${oneColumnTable(modelRows)}<p class="stat-footnote">Come leggere: il nome in alto identifica sempre la squadra a cui appartiene il numero. “—” significa dato non disponibile. I valori descrivono le partite passate, non sono dati live. I gol stimati sono una stima del modello, non un risultato garantito. Corner e cartellini possono avere campioni incompleti.</p></div></details></td><td>${esc(q)}</td></tr>`
+ }).join(''):'<tr><td colspan="6" class="empty">Nessuna partita per la data selezionata. Prova un altro giorno o aggiorna il dataset.</td></tr>';
+}
+
+function maybeNum(value){if(value===null||value===undefined||String(value).trim()==='')return null;return num(value);}
+function ticketSignature(items,stake){return items.map(x=>[x.date,x.leagueId||'',x.home||'',x.away||'',x.marketKey||''].join('|')).sort().join('||')+'|stake:'+String(stake??'');}
+function pickResult(item){
+ const date=String(item.date||'').slice(0,10),home=norm(item.home),away=norm(item.away),exactKey=[item.leagueId||'',date,home,away].join('|');
+ const row=resultIndexes.byMatch?.get(exactKey)||resultIndexes.byMatchLoose?.get([date,home,away].join('|'))||results.find(r=>String(r.date||'').slice(0,10)===date&&norm(r.home||r.home_team)===home&&norm(r.away||r.away_team)===away&&(!item.leagueId||!r.leagueId||r.leagueId===item.leagueId));
+ if(!row)return {status:'pending',label:'In attesa del risultato',detail:'Il risultato non è ancora presente nell’archivio scaricato.'};
+ const gh=maybeNum(row.ft_home),ga=maybeNum(row.ft_away);
+ if(gh===null||ga===null)return {status:'pending',label:'In attesa del risultato',detail:'La partita compare nell’archivio, ma il punteggio finale non è ancora disponibile.'};
+ const key=String(item.marketKey||''),totalGoals=gh+ga;
+ let won=null,detail=`Risultato finale: ${gh}-${ga}`;
+ if(key==='result_1')won=gh>ga;
+ else if(key==='result_x')won=gh===ga;
+ else if(key==='result_2')won=ga>gh;
+ else if(key==='result_1x')won=gh>=ga;
+ else if(key==='result_x2')won=ga>=gh;
+ else if(key==='btts_yes')won=gh>0&&ga>0;
+ else if(key==='btts_no')won=gh===0||ga===0;
+ else if(key.startsWith('multigol_')){const m=key.match(/^multigol_(\d+)_(\d+)$/);if(m)won=totalGoals>=Number(m[1])&&totalGoals<=Number(m[2]);}
+ else if(key.startsWith('goals_')){const m=key.match(/^goals_(over|under)_(\d+)_(\d+)$/);if(m){const line=Number(m[2])+Number(m[3])/10;won=m[1]==='over'?totalGoals>line:totalGoals<line;}}
+ else if(key.startsWith('corners_')){
+  const ch=maybeNum(row.home_corners),ca=maybeNum(row.away_corners),m=key.match(/^corners_(over|under)_(\d+)_(\d+)$/);
+  if(ch===null||ca===null)return {status:'unavailable',label:'Dato non disponibile',detail:`Punteggio finale ${gh}-${ga}; corner non pubblicati per questa gara.`};
+  if(m){const value=ch+ca,line=Number(m[2])+Number(m[3])/10;won=m[1]==='over'?value>line:value<line;detail+=` · Corner: ${ch}-${ca}`;}
+ }
+ else if(key.startsWith('cards_')){
+  const hy=maybeNum(row.home_yellow),ay=maybeNum(row.away_yellow),hr=maybeNum(row.home_red)??0,ar=maybeNum(row.away_red)??0,m=key.match(/^cards_(over|under)_(\d+)_(\d+)$/);
+  if(hy===null||ay===null)return {status:'unavailable',label:'Dato non disponibile',detail:`Punteggio finale ${gh}-${ga}; cartellini non pubblicati per questa gara.`};
+  if(m){const value=hy+ay+hr+ar,line=Number(m[2])+Number(m[3])/10;won=m[1]==='over'?value>line:value<line;detail+=` · Cartellini: ${value}`;}
+ }
+ if(won===null)return {status:'unavailable',label:'Verifica manuale',detail:'Questo mercato non può essere verificato automaticamente.'};
+ return {status:won?'won':'lost',label:won?'Vinta':'Persa',detail};
+}
+function getPickState(item){
+ if(item.manualStatus){const labels={won:'Vinta (manuale)',lost:'Persa (manuale)',void:'Annullata (manuale)'};return {status:item.manualStatus,label:labels[item.manualStatus]||'Manuale',detail:'Esito impostato manualmente.'};}
+ const fresh=pickResult(item);if(fresh.status==='pending'&&item.savedResult)return item.savedResult;if(['won','lost','unavailable'].includes(fresh.status))item.savedResult={status:fresh.status,label:fresh.label,detail:fresh.detail,savedAt:new Date().toISOString()};return fresh;
+}
+function getTicketState(ticket){
+ const states=ticket.items.map(getPickState),values=states.map(x=>x.status);
+ if(values.includes('lost'))return {status:'lost',label:'Persa'};
+ if(values.every(x=>x==='won'||x==='void'))return values.every(x=>x==='void')?{status:'void',label:'Annullata'}:{status:'won',label:'Vinta'};
+ if(values.includes('unavailable'))return {status:'unavailable',label:'Da verificare'};
+ return {status:'pending',label:'In corso'};
+}
+function renderTrackingPage(){
+ const host=$('trackedTickets');
+ $('trackedCount').textContent=trackedTickets.length;
+ if(!trackedTickets.length){host.innerHTML='<div class="empty">Nessuna schedina seguita. Vai alla pagina Analisi, prepara una schedina e premi “Segui”.</div>';return;}
+ const visibleTickets=trackedTickets.slice(0,trackingDisplayLimit);
+ host.innerHTML=visibleTickets.map(ticket=>{
+  const state=getTicketState(ticket),stake=Number(ticket.stake)>0?Number(ticket.stake):null;
+  const allOdds=ticket.items.reduce((v,x)=>v*(x.manualStatus==='void'?1:Number(x.odds||1)),1);
+  const remainingOdds=ticket.items.reduce((v,x)=>v*(getPickState(x).status==='void'?1:Number(x.odds||1)),1);
+  const hasLost=state.status==='lost',isWon=state.status==='won';
+  const payout=stake===null?null:stake*remainingOdds;
+  const ticketDate=ticket.createdAt?new Date(ticket.createdAt).toLocaleString('it-IT'):'Data non disponibile';
+  const pickCards=ticket.items.map((item,index)=>{
+   const result=getPickState(item),statusClass=result.status==='won'?'won':result.status==='lost'?'lost':(result.status==='pending'||result.status==='unavailable')?'wait':'';
+   const select=`<select class="track-status-select" data-track-status="${esc(ticket.id)}" data-track-index="${index}" aria-label="Esito manuale ${esc(item.match)}"><option value="">Verifica automatica</option><option value="won" ${item.manualStatus==='won'?'selected':''}>Segna vinta</option><option value="lost" ${item.manualStatus==='lost'?'selected':''}>Segna persa</option><option value="void" ${item.manualStatus==='void'?'selected':''}>Segna annullata</option></select>`;
+   return `<div class="track-pick"><div class="track-pick-main"><strong>${esc(item.match||((item.home||'')+' - '+(item.away||'')))}</strong><span>${esc(formatDay(item.date))} · ${esc(item.market||'Mercato')} · Probabilità stimata ${((Number(item.p)||0)*100).toFixed(1)}%</span><span class="track-pick-detail">${esc(result.detail)}</span></div><div><span class="track-pick-state ${statusClass}">${esc(result.label)}</span><span class="track-pick-detail">Quota ${Number(item.odds||0).toFixed(2)}${item.isEstimated?' · stimata':''}</span></div><div>${select}</div></div>`;
+  }).join('');
+  let outcomeText=hasLost?'Incasso: 0,00 €':isWon&&payout!==null?`Incasso: ${money(payout)}`:payout!==null?`Incasso potenziale: ${money(payout)}`:'Puntata non impostata';
+  const realBetInfo=ticket.bankrollBet?`<span class="small">Giocata reale: ${money(ticket.bankrollBet.stake)} · ${Number(ticket.bankrollBet.odds).toFixed(2)} · ${ticket.bankrollBet.status==='open'?'in attesa':ticket.bankrollBet.status==='won'?'accreditata':ticket.bankrollBet.status==='lost'?'persa':'rimborsata'}</span>`:`<button class="btn" type="button" data-register-ticket="${esc(ticket.id)}">Registra giocata reale</button>`;
+  const removeControl=ticket.bankrollBet?'<span class="small">Voce conservata nello storico bankroll</span>':`<button class="btn" data-delete-ticket="${esc(ticket.id)}">Rimuovi dallo storico</button>`;
+  return `<article class="tracking-ticket"><div class="tracking-ticket-head"><div><h3 class="tracking-ticket-title">${esc(ticket.label||'Schedina seguita')}</h3><div class="small">Salvata il ${esc(ticketDate)} · ${ticket.items.length} selezioni</div>${realBetInfo}</div><span class="track-badge ${state.status==='won'?'won':state.status==='lost'?'lost':state.status==='unavailable'?'wait':''}">${esc(state.label)}</span></div><div class="track-summary"><div class="track-metric"><span>Quota complessiva</span><b>${allOdds.toFixed(2)}</b></div><div class="track-metric"><span>Puntata proposta</span><b>${stake===null?'—':money(stake)}</b></div><div class="track-metric"><span>${isWon?'Incasso':hasLost?'Esito':'Ritorno potenziale'}</span><b>${outcomeText}</b></div></div><div class="track-picks">${pickCards}</div><div class="tracking-actions">${removeControl}</div></article>`;
+ }).join('')+(trackedTickets.length>trackingDisplayLimit?`<div class="toolbar" style="justify-content:center;margin-top:12px"><button class="btn" id="showMoreTracked" type="button">Mostra altre ${Math.min(20,trackedTickets.length-trackingDisplayLimit)} schedine (${trackedTickets.length-trackingDisplayLimit} rimanenti)</button></div>`:'');
+ const moreTracked=$('showMoreTracked');if(moreTracked)moreTracked.onclick=()=>{trackingDisplayLimit+=20;renderTrackingPage();};
+ document.querySelectorAll('[data-track-status]').forEach(sel=>sel.onchange=()=>{
+  const ticket=trackedTickets.find(t=>t.id===sel.dataset.trackStatus),item=ticket?.items?.[Number(sel.dataset.trackIndex)];
+  if(!item)return;item.manualStatus=sel.value||null;if(ticket.bankrollBet?.settledAt){ticket.bankrollBet.status='open';ticket.bankrollBet.returned=0;ticket.bankrollBet.settledAt=null;}syncBankrollSettlements();renderTrackingPage();renderSlip();renderBankrollPage();maybeNotifyOutcomes();if(window.FEStorage)FEStorage.scheduleSave();
+ });
+ document.querySelectorAll('[data-register-ticket]').forEach(btn=>btn.onclick=()=>{showPage('bankroll');const select=$('bankTicketSelect'),id=btn.dataset.registerTicket;if([...select.options].some(o=>o.value===id))select.value=id;else if([...select.options].some(o=>o.value==='__current_slip__'))select.value='__current_slip__';prepareBankrollSelection();});
+ document.querySelectorAll('[data-delete-ticket]').forEach(btn=>btn.onclick=()=>{
+  const index=trackedTickets.findIndex(t=>t.id===btn.dataset.deleteTicket);if(index<0)return;
+  if(trackedTickets[index].bankrollBet){alert('Questa schedina è una giocata reale registrata nel bankroll: viene conservata nello storico per non alterare i conteggi.');return;}
+  trackedTickets.splice(index,1);renderTrackingPage();renderSlip();renderBankrollPage();
+ });
+ if(window.FEStorage)FEStorage.scheduleSave();
+}
+function followCurrentSlip(){
+ if(!slip.length){alert('Prepara almeno una selezione prima di premere Segui.');return;}
+ const items=slip.map(x=>({...x,manualStatus:null}));
+ const stake=num($('stakeAmount').value),signature=ticketSignature(items,stake);
+ const existing=trackedTickets.find(t=>t.signature===signature);
+ if(existing){$('trackingStatus').textContent='Questa stessa schedina è già presente nello storico.';showPage('tracking');return;}
+ const now=new Date(),ticket={id:'ticket_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),signature,createdAt:now.toISOString(),label:'Schedina del '+now.toLocaleString('it-IT'),stake,items};
+ trackedTickets.unshift(ticket);renderTrackingPage();renderSlip();renderBankrollPage();if(window.FEStorage)FEStorage.scheduleSave();$('trackingStatus').textContent='Schedina salvata. Gli esiti verranno verificati quando saranno presenti nell’archivio risultati.';showPage('tracking');
+}
+async function refreshTrackingResults(){
+ const button=$('refreshTrackedResults'),status=$('trackingStatus');
+ if(!trackedTickets.length){status.textContent='Non ci sono schedine da aggiornare.';renderTrackingPage();return;}
+ button.disabled=true;const original=button.textContent;button.textContent='Controllo risultati…';status.textContent='Download dei risultati relativi alle partite seguite…';showLoading('Controllo esiti schedine','Verifica dei risultati disponibili…',10);
+ try{
+  const targets=new Map();
+  for(const ticket of trackedTickets)for(const item of ticket.items){if(!item.leagueId||!item.date)continue;const key=item.leagueId+'|'+seasonFor(item.date);targets.set(key,{leagueId:item.leagueId,season:seasonFor(item.date)});}
+  const all=[];
+  const taskTargets=[...targets.values()];const tasks=await mapConcurrent(taskTargets,4,async target=>{
+   const league=LEAGUES.find(l=>l.id===target.leagueId);if(!league)return [];
+   const rows=await getCSV(BASE+target.leagueId+'/results_'+target.season+'.csv',true);
+   const mapped=rows.map(x=>({...x,league:league.name,leagueId:league.id})).filter(r=>r.date&&r.ft_home!==''&&r.ft_away!=='');
+   const mergedNow=new Map(results.map(r=>[[r.leagueId||r.league||'',r.date,norm(r.home),norm(r.away)].join('|'),r]));
+   for(const row of mapped)mergedNow.set([row.leagueId||row.league||'',row.date,norm(row.home),norm(row.away)].join('|'),row);
+   results=[...mergedNow.values()];buildResultsIndexes();syncBankrollSettlements();renderTrackingPage();renderBankrollPage();
+   return mapped;
+  },(n,total)=>updateLoading('Controllo esiti schedine',`Archivi risultati ${n}/${total} · singoli esiti aggiornati man mano`,Math.round(10+n/total*75))); 
+  let success=0,fail=0;
+  for(const task of tasks){if(task.status==='fulfilled'){all.push(...task.value);success++;}else fail++;}
+  const merged=new Map();for(const row of [...results,...all])merged.set([row.leagueId||row.league||'',row.date,norm(row.home),norm(row.away)].join('|'),row);
+  results=[...merged.values()].filter(r=>r.date&&r.ft_home!==''&&r.ft_away!=='');
+  buildResultsIndexes();renderTrackingPage();syncBankrollSettlements();renderBankrollPage();maybeNotifyOutcomes();
+  status.textContent=`Controllo completato: ${all.length} risultati scaricati da ${success} archivi${fail?` · ${fail} archivi non raggiungibili`:''}. I risultati non ancora pubblicati resteranno in attesa.`;
+  renderSlip();
+ }catch(err){status.textContent='Non è stato possibile aggiornare gli esiti: '+err.message;}
+ finally{hideLoading();button.disabled=false;button.textContent=original;if(window.FEStorage)FEStorage.scheduleSave();}
+}
+
+const DATA_CACHE_TTL=6*60*60*1000;
+async function getCSV(url,forceRefresh=false){
+ let cached=null;try{cached=window.FEStorage?await FEStorage.getDataset(url):null;}catch(e){}
+ const age=cached?Date.now()-cached.savedAt:Infinity;
+ if(cached&&Array.isArray(cached.rows)&&!forceRefresh&&age<DATA_CACHE_TTL){cacheStats.hits++;return cached.rows;}
+ try{const rows=await (async()=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status+' · '+url.split('/').slice(-1)[0]);return parseCSV(await r.text())})();cacheStats.downloads++;if(window.FEStorage)await FEStorage.putDataset(url,rows);return rows;}
+ catch(err){if(cached&&Array.isArray(cached.rows)){cacheStats.stale++;return cached.rows;}throw err;}
+}
+function validateDateRange(show=true){
+ const from=$('dateFrom').value,to=$('dateTo').value,today=localISODate();let message='';
+ if(!from||!to)message='Seleziona entrambe le date.';
+ else if(from<today)message='La data iniziale non può essere antecedente a oggi.';
+ else if(to<from)message='La data “al” non può essere antecedente alla data “dal”.';
+ else if(to<today)message='La data finale non può essere antecedente a oggi.';
+ else {const days=Math.round((new Date(to+'T12:00:00')-new Date(from+'T12:00:00'))/86400000)+1;if(days>15)message='L’intervallo massimo consentito è di 15 giorni, contando entrambi gli estremi.';}
+ if(show&&$('dateValidation'))$('dateValidation').textContent=message;
+ const valid=!message;if($('loadOnline'))$('loadOnline').disabled=!valid;if($('refresh'))$('refresh').disabled=!valid;
+ return valid;
+}
+function updateDateConstraints(){const today=localISODate(),from=$('dateFrom').value||today;$('dateFrom').min=today;$('dateTo').min=today;$('dateTo').max=addDaysISO(from,14);validateDateRange();}
+async function mapConcurrent(items,limit,worker,onProgress){let next=0,done=0;const out=new Array(items.length);async function run(){while(true){const i=next++;if(i>=items.length)return;try{out[i]={status:'fulfilled',value:await worker(items[i],i)}}catch(error){out[i]={status:'rejected',reason:error}}done++;if(onProgress)onProgress(done,items.length);}}await Promise.all(Array.from({length:Math.min(limit,items.length)},run));return out;}
+async function loadOnline(forceRefresh=false){
+ if(!validateDateRange())return;
+ let from=$('dateFrom').value,to=$('dateTo').value,sel=$('league').value;
+ let seasons=[];for(let d=new Date(from+'T12:00:00');d<=new Date(to+'T12:00:00');d.setDate(d.getDate()+1)){let key=seasonFor(localISODate(d));if(!seasons.includes(key))seasons.push(key)}
+ let leagues=sel==='all'?LEAGUES.slice(0,5):LEAGUES.filter(x=>x.id===sel);let jobs=[];
+ for(const l of leagues)for(const season of seasons){const folder=BASE+l.id+'/';for(const type of ['fixtures','results','odds_fixtures','odds_markets','odds_1x2'])jobs.push({league:l,season,type,url:folder+type+'_'+season+'.csv'});}
+ let allF=[],allR=[],allQ=[],failures=0;cacheStats={hits:0,downloads:0,stale:0};
+ showLoading('Caricamento archivio partite',`Preparazione di ${jobs.length} file · massimo 4 download contemporanei`,3);$('apiStatus').textContent=`Verifica cache e aggiornamento dati dal ${from} al ${to}…`;
+ try{
+  const done=await mapConcurrent(jobs,4,job=>getCSV(job.url,forceRefresh), (n,total)=>{updateLoading('Caricamento archivio partite',`File elaborati ${n}/${total} · cache ${cacheStats.hits} · nuovi download ${cacheStats.downloads}`,Math.round(n/total*55)+5);});
+  for(let i=0;i<done.length;i++){const res=done[i],job=jobs[i];if(res.status!=='fulfilled'){failures++;continue;}const rows=res.value||[];if(job.type==='fixtures')allF.push(...rows.map(x=>({...x,league:job.league.name,leagueId:job.league.id})));else if(job.type==='results')allR.push(...rows.map(x=>({...x,league:job.league.name,leagueId:job.league.id})));else allQ.push(...rows.map(x=>({...x,league:job.league.name,leagueId:job.league.id})));}
+  results=allR.filter(r=>r.date&&r.ft_home!==''&&r.ft_away!=='').sort((a,b)=>a.date.localeCompare(b.date));quoteRows=allQ;buildResultsIndexes();buildQuoteIndex();buildHistoricalOddsIndex();
+  let matches=allF.filter(x=>x.date>=from&&x.date<=to);if(!matches.length){matches=allR.filter(x=>x.date>=from&&x.date<=to).map(x=>({date:x.date,time:x.time,home:x.home,away:x.away,league:x.league,leagueId:x.leagueId}));}
+  let unique=new Map();for(let x of matches)unique.set([x.date,norm(x.home),norm(x.away),x.leagueId].join('|'),x);matches=[...unique.values()].sort((a,b)=>(a.date+' '+(a.time||'')).localeCompare(b.date+' '+(b.time||'')));
+  fixtures=[];for(let i=0;i<matches.length;i++){const f={...matches[i]};f.stats=statsFor(f,results);fixtures.push(f);if(i%15===14){updateLoading('Elaborazione statistiche',`Partite elaborate ${i+1}/${matches.length}`,60+Math.round((i+1)/Math.max(1,matches.length)*25));await yieldToUI();}}
+  updateLoading('Generazione analisi','Calcolo probabilità e confronto quote…',90);await yieldToUI();calcRows();renderFixtures();
+  const qCount=quoteRows.filter(x=>x.date>=from&&x.date<=to).length;
+  $('apiStatus').textContent=`Intervallo ${from} → ${to}: ${fixtures.length} partite · ${results.length} risultati per la forma · ${qCount} righe quote. Cache: ${cacheStats.hits} · file aggiornati: ${cacheStats.downloads}${cacheStats.stale?' · cache precedente usata: '+cacheStats.stale:''}${failures?' · file non raggiungibili: '+failures:''}. Fonte open data, non live.`;
+  if(!fixtures.length)$('apiStatus').textContent+=' Nessuna partita trovata nell’intervallo selezionato.';
+  if(typeof renderTrackingPage==='function'){syncBankrollSettlements();renderTrackingPage();renderBankrollPage();if(trackedTickets.length)$('trackingStatus').textContent='Dataset aggiornato. Puoi controllare gli esiti delle schedine seguite.';}
+  maybeNotifyOutcomes();maybeNotifyRadar();
+ }finally{hideLoading();if(window.FEStorage)FEStorage.scheduleSave();}
+}
+async function makeQuickSlipToday(){
+ const button=$('quickSlipToday');
+ const originalText=button.textContent;
+ button.disabled=true;button.textContent='Analisi partite di oggi…';
+ try{
+  const now=new Date();
+  const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  $('dateFrom').value=today;$('dateTo').value=today;
+  await loadOnline();
+  const bestByMatch=new Map();
+  for(const candidate of lastRows){
+   if(candidate.date!==today||!candidate.pass||candidate.odds===null||candidate.p===null)continue;
+   const key=slipMatchKey(candidate),previous=bestByMatch.get(key);
+   if(!previous||candidate.p>previous.p||(candidate.p===previous.p&&(candidate.ev??-Infinity)>(previous.ev??-Infinity)))bestByMatch.set(key,candidate);
+  }
+  const picks=[...bestByMatch.values()].sort((a,b)=>b.p-a.p||(b.ev??-Infinity)-(a.ev??-Infinity));
+  if(!picks.length){$('calcStatus').textContent='Oggi non sono state trovate selezioni idonee con quota reale e soglie attuali. La schedina esistente non è stata modificata.';return;}
+  if(slip.length&&!confirm(`La schedina contiene già ${slip.length} selezioni. Vuoi sostituirla con la schedina veloce di oggi (${picks.length} partite)?`))return;
+  slip=picks.map(x=>({...x,isEstimated:false,odds:x.odds}));
+  renderRows();renderSlip();
+  $('calcStatus').textContent=`Schedina veloce creata: ${picks.length} partite, una selezione per gara. Per ogni partita è stato scelto il mercato idoneo con la probabilità più alta e quota reale.`;
+  $('mySlip').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(err){$('calcStatus').textContent='Non è stato possibile creare la schedina odierna: '+err.message;}
+ finally{button.disabled=false;button.textContent=originalText;}
+}
+function renderBankrollPage(){
+ const initial=Math.max(0,Number(bankroll.initialCapital)||0),stakes=trackedTickets.reduce((a,t)=>a+(t.bankrollBet?Number(t.bankrollBet.stake)||0:0),0),settledStakes=trackedTickets.reduce((a,t)=>a+(t.bankrollBet&&t.bankrollBet.settledAt?Number(t.bankrollBet.stake)||0:0),0),returns=trackedTickets.reduce((a,t)=>a+(t.bankrollBet&&t.bankrollBet.settledAt?Number(t.bankrollBet.returned)||0:0),0),exposure=trackedTickets.reduce((a,t)=>a+(t.bankrollBet&&t.bankrollBet.status==='open'?Number(t.bankrollBet.stake)||0:0),0),available=initial-stakes+returns;
+ const today=localISODate(),weekStart=new Date(today+'T12:00:00');weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));const monday=localISODate(weekStart),weekStakes=trackedTickets.reduce((a,t)=>a+(t.bankrollBet&&String(t.bankrollBet.registeredAt||'').slice(0,10)>=monday?Number(t.bankrollBet.stake)||0:0),0),equity=Math.max(0,available+exposure),weeklyLimit=equity*(Math.max(0,Math.min(100,Number(bankroll.weeklyRiskPct)||0))/100),weeklyLeft=Math.max(0,weeklyLimit-weekStakes),planned=Math.max(1,Math.min(30,Number(bankroll.weeklyPlannedBets)||1)),suggested=weeklyLeft/planned;
+ $('initialCapital').value=Number(bankroll.initialCapital||0).toFixed(2);$('weeklyRiskPct').value=Number(bankroll.weeklyRiskPct??5);$('weeklyPlannedBets').value=planned;$('bankStake').dataset.suggested=suggested.toFixed(2);$('bankSuggestion').textContent=`Budget settimanale residuo ${money(weeklyLeft)} ÷ ${planned} giocat${planned===1?'a':'e'} pianificat${planned===1?'a':'e'} = ${money(suggested)} per giocata. È una ripartizione del limite scelto, non una previsione di profitto né un obbligo di giocare.`;
+ $('bankAvailable').textContent=money(available);$('bankExposure').textContent=money(exposure);$('bankProfit').textContent=money(returns-settledStakes);$('bankWeeklyLeft').textContent=money(weeklyLeft);$('bankProfit').style.color=(returns-settledStakes)>=0?'var(--green)':'var(--red)';
+ $('bankSummary').textContent=`Capitale complessivo stimato ${money(equity)} · puntate registrate ${money(stakes)} · ritorni accreditati ${money(returns)} · limite settimanale ${money(weeklyLimit)} · già impegnato questa settimana ${money(weekStakes)}.`;
+ const select=$('bankTicketSelect'),prev=select.value,currentItems=slip.map(x=>({...x,manualStatus:null})),currentSignature=slip.length?ticketSignature(currentItems,num($('stakeAmount').value)):null,currentTracked=currentSignature?trackedTickets.find(t=>t.signature===currentSignature):null,canRegisterCurrent=slip.length&&!currentTracked?.bankrollBet,eligible=trackedTickets.filter(t=>!t.bankrollBet&&t.signature!==currentSignature),options=[];
+ if(canRegisterCurrent){options.push('<option value="__current_slip__">Schedina attuale · '+slip.length+' selezioni</option>');}
+ options.push(...eligible.map(t=>`<option value="${esc(t.id)}">${esc(t.label||'Schedina')} · ${t.items.length} selezioni${t.items.some(x=>x.isEstimated)?' · quota da confermare':''}</option>`));
+ select.innerHTML=options.length?options.join(''):'<option value="">Nessuna schedina disponibile</option>';
+ if(options.length){if([...select.options].some(o=>o.value===prev))select.value=prev;else if(canRegisterCurrent)select.value='__current_slip__';else if(eligible.length)select.value=eligible[0].id;}
+ select.disabled=!options.length;$('registerRealBet').disabled=!options.length;
+ $('bankTicketHelp').textContent=options.length?'La schedina attuale viene salvata automaticamente nello storico al momento della registrazione. Controlla puntata e quota reali.':'Crea una schedina nella pagina Analisi oppure salvala in “Segui schedine”: qui potrai registrarla come giocata reale.';
+ const chosen=select.value==='__current_slip__'?{items:slip}:trackedTickets.find(t=>t.id===select.value);if(chosen&&chosen.items?.length){const total=chosen.items.reduce((a,x)=>a*Number(x.odds||1),1);if(!$('bankOdds').value||$('bankOdds').dataset.autofill==='1'){$('bankOdds').value=total.toFixed(2);$('bankOdds').dataset.autofill='1';}if(!$('bankStake').value||$('bankStake').dataset.autofill==='1'){$('bankStake').value=suggested.toFixed(2);$('bankStake').dataset.autofill='1';}}
+ const entries=trackedTickets.filter(t=>t.bankrollBet).slice().sort((a,b)=>String(b.bankrollBet.registeredAt).localeCompare(String(a.bankrollBet.registeredAt))),visibleEntries=entries.slice(0,bankHistoryLimit);
+ $('bankHistory').innerHTML=entries.length?visibleEntries.map(t=>{const b=t.bankrollBet,state=b.status==='open'?'In corso':b.status==='won'?'Vinta':b.status==='lost'?'Persa':'Rimborsata',cls=b.status==='won'?'won':b.status==='lost'?'lost':'',net=Number(b.returned||0)-Number(b.stake||0);return `<div class="bank-entry"><div><strong>${esc(t.label||'Schedina')}</strong><small>${esc(new Date(b.registeredAt).toLocaleString('it-IT'))} · puntata ${money(b.stake)} · quota ${Number(b.odds).toFixed(2)} · ${esc(state)}</small></div><div style="text-align:right"><span class="bank-state ${cls}">${esc(state)}</span><small>${b.status==='open'?'Esposizione':`Saldo: ${money(net)}`}</small></div></div>`;}).join('')+(entries.length>bankHistoryLimit?`<div class="toolbar" style="justify-content:center;margin-top:10px"><button class="btn" id="showMoreBankHistory" type="button">Mostra altre ${Math.min(30,entries.length-bankHistoryLimit)} giocate (${entries.length-bankHistoryLimit} rimanenti)</button></div>`:''):'<div class="empty">Non ci sono ancora giocate reali registrate.</div>';
+ const moreBank=$('showMoreBankHistory');if(moreBank)moreBank.onclick=()=>{bankHistoryLimit+=30;renderBankrollPage();};
+}
+function prepareBankrollSelection(){
+ const id=$('bankTicketSelect').value,selected=id==='__current_slip__'?{items:slip}:trackedTickets.find(t=>t.id===id);
+ if(!selected||!selected.items?.length)return;
+ const total=selected.items.reduce((a,x)=>a*Number(x.odds||1),1);
+ if(!$('bankOdds').value||$('bankOdds').dataset.autofill==='1'){$('bankOdds').value=total.toFixed(2);$('bankOdds').dataset.autofill='1';}
+ if(!$('bankStake').value||$('bankStake').dataset.autofill==='1'){$('bankStake').value=$('bankStake').dataset.suggested||'0.00';$('bankStake').dataset.autofill='1';}
+}
+
+function syncBankrollSettlements(){
+ let changed=false;
+ for(const ticket of trackedTickets){const bet=ticket.bankrollBet;if(!bet||bet.settledAt)continue;const state=getTicketState(ticket);if(state.status==='lost'){bet.status='lost';bet.returned=0;bet.settledAt=new Date().toISOString();changed=true;}else if(state.status==='won'){const fullOdds=ticket.items.reduce((a,x)=>a*Number(x.odds||1),1),activeOdds=ticket.items.reduce((a,x)=>a*(getPickState(x).status==='void'?1:Number(x.odds||1)),1),adjustedOdds=fullOdds>0?Number(bet.odds)*(activeOdds/fullOdds):Number(bet.odds);bet.status='won';bet.returned=Number(bet.stake)*adjustedOdds;bet.settledAt=new Date().toISOString();changed=true;}else if(state.status==='void'){bet.status='void';bet.returned=Number(bet.stake);bet.settledAt=new Date().toISOString();changed=true;}}
+ if(changed&&window.FEStorage)FEStorage.scheduleSave();return changed;
+}
+function registerRealBet(){
+ const id=$('bankTicketSelect').value;let ticket=trackedTickets.find(t=>t.id===id),isNewTicket=false;
+ if(id==='__current_slip__'){
+  if(!slip.length){$('bankSummary').textContent='Non c’è una schedina attuale da registrare. Prepara prima una selezione nella pagina Analisi.';return;}
+  const items=slip.map(x=>({...x,manualStatus:null})),stakeValue=num($('stakeAmount').value),signature=ticketSignature(items,stakeValue),existing=trackedTickets.find(t=>t.signature===signature);
+  ticket=existing||{id:'ticket_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),signature,createdAt:new Date().toISOString(),label:'Schedina registrata dal bankroll · '+new Date().toLocaleString('it-IT'),stake:stakeValue,items};
+  isNewTicket=!existing;
+ }
+ if(!ticket||ticket.bankrollBet){$('bankSummary').textContent='Seleziona una schedina disponibile oppure crea una schedina nella pagina Analisi. Le giocate già registrate non possono essere conteggiate due volte.';return;}
+ const stake=num($('bankStake').value),odds=num($('bankOdds').value);
+ if(stake===null||stake<=0||odds===null||odds<1.01){$('bankSummary').textContent='Inserisci la puntata effettivamente giocata e la quota totale realmente accettata.';return;}
+ if(!(Number(bankroll.initialCapital)>0)){$('bankSummary').textContent='Inserisci e salva prima il capitale iniziale.';return;}
+ if(ticket.items.some(x=>x.isEstimated)&&!confirm('Questa schedina contiene quote indicative. La quota totale che inserisci deve essere quella realmente accettata dal bookmaker. Continuare?'))return;
+ const today=localISODate(),weekStart=new Date(today+'T12:00:00');weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));const monday=localISODate(weekStart);
+ const totalStakes=trackedTickets.reduce((a,t)=>a+(t.bankrollBet?Number(t.bankrollBet.stake)||0:0),0),totalReturns=trackedTickets.reduce((a,t)=>a+(t.bankrollBet&&t.bankrollBet.settledAt?Number(t.bankrollBet.returned)||0:0),0),openExposure=trackedTickets.reduce((a,t)=>a+(t.bankrollBet&&t.bankrollBet.status==='open'?Number(t.bankrollBet.stake)||0:0),0);
+ const available=(Number(bankroll.initialCapital)||0)-totalStakes+totalReturns,equity=Math.max(0,available+openExposure),weeklyLimit=equity*(Math.max(0,Math.min(100,Number(bankroll.weeklyRiskPct)||0))/100),already=trackedTickets.reduce((a,t)=>a+(t.bankrollBet&&String(t.bankrollBet.registeredAt||'').slice(0,10)>=monday?Number(t.bankrollBet.stake)||0:0),0);
+ if(stake>available+0.001){$('bankSummary').textContent='La puntata supera il capitale attualmente disponibile. Riduci l’importo o aggiorna il capitale.';return;}
+ if(already+stake>weeklyLimit+0.001&&!confirm(`Con questa puntata supereresti il limite settimanale di ${money(weeklyLimit)}. Vuoi registrarla comunque?`))return;
+ if(isNewTicket)trackedTickets.unshift(ticket);
+ ticket.bankrollBet={stake,odds,registeredAt:new Date().toISOString(),status:'open',returned:0,settledAt:null};syncBankrollSettlements();renderBankrollPage();renderTrackingPage();if(window.FEStorage)FEStorage.scheduleSave();$('bankStake').value='';$('bankStake').dataset.autofill='';$('bankOdds').value='';$('bankOdds').dataset.autofill='';$('bankSummary').textContent='Giocata registrata: la puntata è stata sottratta dal capitale disponibile. Il ritorno verrà accreditato una sola volta quando l’esito sarà definitivo.';
+}
+
+async function makeWeeklySlip(){
+ const today=localISODate(),end=weekEndISO(today);$('dateFrom').value=today;$('dateTo').value=end;updateDateConstraints();if(!validateDateRange())return;
+ $('weeklyReport').textContent='Download dei dati della settimana…';showPage('bankroll');$('makeWeeklySlip').disabled=true;
+ try{await loadOnline();const floor=Number($('weeklyProbabilityFloor').value)||0,byMatch=new Map();for(const x of lastRows){if(!x.pass||x.odds===null||x.p===null||x.date<today||x.date>end)continue;const key=slipMatchKey(x),prev=byMatch.get(key);if(!prev||x.p>prev.p||(x.p===prev.p&&(x.ev??-Infinity)>(prev.ev??-Infinity)))byMatch.set(key,x);}const candidates=[...byMatch.values()].sort((a,b)=>b.p-a.p||(b.ev??-Infinity)-(a.ev??-Infinity));if(!candidates.length){$('weeklyReport').textContent='Nessuna selezione con quota reale rispetta le soglie attuali nel periodo. Non è stata modificata la schedina.';return;}
+ let count=1,product=candidates[0].p;if(floor>0){for(let n=1;n<=Math.min(7,candidates.length);n++){const p=candidates.slice(0,n).reduce((a,x)=>a*x.p,1);if(p+1e-12>=floor){count=n;product=p;}else break;}if(product<floor){$('weeklyReport').textContent=`Non è possibile raggiungere la soglia ${(floor*100).toFixed(0)}% neppure con una sola selezione: la migliore ha probabilità ${(candidates[0].p*100).toFixed(1)}%.`;return;}}else{count=1;product=candidates[0].p;}
+ const picks=candidates.slice(0,count);if(slip.length&&!confirm(`La schedina contiene già ${slip.length} selezioni. Vuoi sostituirla con la combinata settimanale (${picks.length} partite)?`))return;slip=picks.map(x=>({...x,isEstimated:false}));renderRows();renderSlip();const total=picks.reduce((a,x)=>a*x.odds,1);$('weeklyReport').textContent=`Periodo ${today} – ${end}. Selezioni: ${picks.length}/${Math.min(7,candidates.length)} disponibili · quota teorica ${total.toFixed(2)} · probabilità combinata ${(product*100).toFixed(2)}% (ipotesi di indipendenza). ${floor===0?'Senza soglia minima la probabilità assoluta più alta è ottenuta dalla singola selezione migliore.':'È stato scelto il maggior numero di selezioni fino a 7 che rispetta la soglia minima.'} Controlla sempre le quote effettive prima di giocare.`;
+ }catch(err){$('weeklyReport').textContent='Errore durante la generazione: '+err.message;}finally{$('makeWeeklySlip').disabled=false;if(window.FEStorage)FEStorage.scheduleSave();}
+}
+function showPage(page){const tracking=page==='tracking',bank=page==='bankroll';$('analysisPage').hidden=tracking||bank;$('trackingPage').hidden=!tracking;$('bankrollPage').hidden=!bank;$('tabAnalysis').classList.toggle('active',!tracking&&!bank);$('tabTracking').classList.toggle('active',tracking);$('tabBankroll').classList.toggle('active',bank);if(tracking){renderTrackingPage();}if(bank){syncBankrollSettlements();renderBankrollPage();}window.scrollTo({top:0,behavior:'smooth'});}
+function applyTheme(){let theme=preferences.theme||'system';let effective=theme==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):theme;document.documentElement.setAttribute('data-theme',effective);if($('themeSelect'))$('themeSelect').value=theme;}
+if(window.matchMedia){const themeMedia=window.matchMedia('(prefers-color-scheme: light)');themeMedia.addEventListener?.('change',()=>{if((preferences.theme||'system')==='system')applyTheme();});}
+function maybeNotifyRadar(){if(!preferences.notificationsEnabled||!window.FootballEdgeNative||typeof FootballEdgeNative.showNotification!=='function')return;const today=localISODate();if(preferences.lastRadarDay===today)return;const pmin=(Number(preferences.notificationMinProb)||75)/100,omin=Number(preferences.notificationMinOdds)||1.3;const hits=lastRows.filter(x=>x.p!==null&&x.p>=pmin&&x.odds!==null&&x.odds>=omin&&x.date>=today&&x.date<=addDaysISO(today,1));if(!hits.length)return;preferences.lastRadarDay=today;hits.sort((a,b)=>b.p-a.p);const top=hits[0],msg=`${top.match}: ${top.market} · probabilità modello ${(top.p*100).toFixed(1)}% · quota archivio ${Number(top.odds).toFixed(2)}. ${hits.length>1?`Altre ${hits.length-1} selezioni in elenco.`:''} Verifica che la quota sia ancora disponibile.`;try{FootballEdgeNative.showNotification('Football Edge Radar',msg);}catch(e){}if(window.FEStorage)FEStorage.scheduleSave();}
+function maybeNotifyOutcomes(){
+ if(!preferences.notificationsEnabled||!window.FootballEdgeNative||typeof FootballEdgeNative.showNotification!=='function')return;
+ const settled=trackedTickets.map(t=>({id:t.id,state:getTicketState(t)})).filter(x=>['won','lost','void'].includes(x.state.status)).map(x=>x.id+':'+x.state.status).sort().join('|');
+ if(!settled||settled===preferences.lastOutcomeFingerprint)return;
+ const day=localISODate(),hadBaseline=!!preferences.lastOutcomeFingerprint;
+ preferences.lastOutcomeFingerprint=settled;
+ if(hadBaseline&&preferences.lastOutcomeDay!==day){preferences.lastOutcomeDay=day;try{FootballEdgeNative.showNotification('Football Edge · Esiti aggiornati','Una o più schedine seguite hanno ricevuto un esito definitivo. Apri Segui schedine per il riepilogo.');}catch(e){}}
+ if(window.FEStorage)FEStorage.scheduleSave();
+}
+function openSettings(){ $('settingsOverlay').hidden=false;$('themeSelect').value=preferences.theme||'system';$('notificationsEnabled').checked=!!preferences.notificationsEnabled;$('notificationMinProb').value=preferences.notificationMinProb??75;$('notificationMinOdds').value=preferences.notificationMinOdds??1.3; }
+function closeSettings(){ $('settingsOverlay').hidden=true; }
+function requestNotificationPermission(){if(!window.FootballEdgeNative||typeof FootballEdgeNative.requestNotificationPermission!=='function'){$('notificationStatus').textContent='Le notifiche native sono disponibili nella versione Android installata.';return;}try{FootballEdgeNative.requestNotificationPermission();$('notificationStatus').textContent='Richiesta di autorizzazione inviata al sistema Android.';}catch(e){$('notificationStatus').textContent='Non è stato possibile richiedere il permesso.';}}
+window.onNativeUpdateCheckResult=function(success,message){const el=$('updateStatus');if(el)el.textContent=message|| (success?'Controllo completato.':'Controllo non riuscito.');if($('checkUpdates'))$('checkUpdates').disabled=false;};
+window.onNativeNotificationPermission=function(granted){if(!granted){preferences.notificationsEnabled=false;$('notificationsEnabled').checked=false;$('notificationStatus').textContent='Permesso non concesso: notifiche disattivate.';}else{$('notificationStatus').textContent='Permesso concesso. Gli avvisi Radar partiranno dopo gli aggiornamenti manuali dei dati: non sono live né in background.';}if(window.FEStorage)FEStorage.scheduleSave();};
+async function clearCacheOnly(){if(!confirm('Eliminare cache e dati di partite/risultati scaricati? Le schedine seguite e il bankroll saranno mantenuti.'))return;try{for(const t of trackedTickets)for(const item of t.items)getPickState(item);FEStorage.scheduleSave();await FEStorage.saveNow();await FEStorage.clearDatasetCacheAndData();fixtures=[];results=[];quoteRows=[];lastRows=[];historicalOddsIndex={};quoteIndex.clear();resultIndexes={byLeague:new Map(),byLeagueTeam:new Map(),byMatch:new Map(),byMatchLoose:new Map()};renderFixtures();renderRows();renderSlip();renderTrackingPage();renderBankrollPage();$('apiStatus').textContent='Cache e dataset scaricati eliminati. Le schedine seguite e il bankroll sono stati conservati.';closeSettings();}catch(e){alert('Pulizia non riuscita: '+e.message);}}
+async function clearAllLocalData(){if(!confirm('Questa operazione cancella anche schedine seguite, giocate reali e bankroll. Hai esportato un backup?'))return;const typed=prompt('Per confermare, scrivi CANCELLA');if(typed!=='CANCELLA')return;try{await FEStorage.clearAll();location.reload();}catch(e){alert('Cancellazione non riuscita: '+e.message);}}
+async function exportBackup(){try{await FEStorage.saveNow();const snap=await FEStorage.readSnapshot();const data={app:'Football Edge',version:'1.9.0',exportedAt:new Date().toISOString(),snapshot:snap};const json=JSON.stringify(data),filename='football-edge-backup-'+localISODate()+'.json';if(window.FootballEdgeNative&&typeof FootballEdgeNative.saveBackup==='function'){FootballEdgeNative.saveBackup(json,filename);$('notificationStatus').textContent='Seleziona dove salvare il file di backup.';}else{const blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('notificationStatus').textContent='Backup esportato. Conservalo in un luogo sicuro.';}}catch(e){alert('Backup non riuscito: '+e.message);}}
+window.onNativeBackupSaved=function(success,message){$('notificationStatus').textContent=success?'Backup salvato. Conservalo in un luogo sicuro.':('Salvataggio backup non riuscito: '+(message||'errore'));};
+function importBackupFile(file){if(!file)return;const reader=new FileReader();reader.onload=async()=>{try{const parsed=JSON.parse(String(reader.result||'')),snap=parsed.snapshot;if(!snap||parsed.app!=='Football Edge')throw new Error('Il file non è un backup Football Edge valido.');if(!confirm('Importare il backup? I dati attualmente presenti verranno sostituiti.'))return;await FEStorage.importSnapshot(snap);location.reload();}catch(e){alert('Importazione non riuscita: '+e.message);}};reader.readAsText(file);}
+$('dateFrom').value=localISODate();$('dateTo').value=localISODate();updateDateConstraints();applyTheme();renderBankrollPage();
+$('loadOnline').onclick=async()=>{if(!validateDateRange())return;let b=$('loadOnline');b.disabled=true;try{await loadOnline(false)}catch(e){$('apiStatus').textContent='Errore download: '+e.message+' · Verifica la connessione e riprova.'}finally{b.disabled=false;validateDateRange()}};$('refresh').onclick=async()=>{if(!validateDateRange())return;let b=$('refresh');b.disabled=true;try{await loadOnline(true)}catch(e){$('apiStatus').textContent='Errore aggiornamento: '+e.message;}finally{b.disabled=false;validateDateRange()}};$('recalc').onclick=()=>{calcRows();maybeNotifyRadar()};$('quickSlipToday').onclick=makeQuickSlipToday;$('tabAnalysis').onclick=()=>showPage('analysis');$('tabTracking').onclick=()=>showPage('tracking');$('tabBankroll').onclick=()=>showPage('bankroll');$('followSlip').onclick=followCurrentSlip;$('refreshTrackedResults').onclick=refreshTrackingResults;$('makeWeeklySlip').onclick=makeWeeklySlip;$('saveBankSettings').onclick=()=>{const newInitial=Math.max(0,Number($('initialCapital').value)||0);if(trackedTickets.some(t=>t.bankrollBet)&&newInitial!==Number(bankroll.initialCapital||0)&&!confirm('Modificare il capitale iniziale ricalcolerà anche i saldi e il profitto/perdita dello storico. Continuare?'))return;bankroll.initialCapital=newInitial;bankroll.weeklyRiskPct=Math.max(0,Math.min(100,Number($('weeklyRiskPct').value)||0));bankroll.weeklyPlannedBets=Math.max(1,Math.min(30,Math.floor(Number($('weeklyPlannedBets').value)||1)));renderBankrollPage();FEStorage.scheduleSave();};$('registerRealBet').onclick=registerRealBet;$('copySlip').onclick=copySlip;$('printLotto').onclick=printLottomatica;$('clearSlip').onclick=()=>{slip=[];renderRows();renderSlip()};$('addAllEligible').onclick=()=>{let eligible=lastRows.filter(x=>x.pass),before=slip.length,seen=new Set(slip.map(s=>slipMatchKey(s)));for(let x of eligible){let k=slipMatchKey(x);if(!seen.has(k)){addSlipSelection(x);seen.add(k)}}renderRows();renderSlip();let added=slip.length-before;$('calcStatus').textContent=added?`Aggiunte ${added} selezioni idonee; massimo un esito per partita. Le altre selezioni della stessa partita sono state saltate.`:'Nessuna nuova selezione idonea: le partite potrebbero essere già presenti.'};$('addAllEstimated').onclick=()=>{let eligible=lastRows.filter(x=>x.estimatedCandidate).sort((a,b)=>(b.estimatedEdge??-99)-(a.estimatedEdge??-99)),before=slip.length,seen=new Set(slip.map(s=>slipMatchKey(s)));for(let x of eligible){let k=slipMatchKey(x);if(!seen.has(k)){addSlipSelection(x);seen.add(k)}}renderRows();renderSlip();let added=slip.length-before;$('calcStatus').textContent=added?`Aggiunte ${added} opportunità con quota stimata. Sono simulazioni, non quote reali; massimo un esito per partita.`:'Nessuna nuova opportunità stimata aggiungibile.'};$('goToSlip').onclick=()=>{$('mySlip').scrollIntoView({behavior:'smooth',block:'start'});$('mySlip').setAttribute('tabindex','-1');$('mySlip').focus({preventScroll:true})};$('stakeAmount').oninput=calcSlipFinance;
+$('dateFrom').addEventListener('change',()=>{updateDateConstraints();});$('dateTo').addEventListener('change',validateDateRange);$('minProb').addEventListener('change',()=>{calcRows();});$('minOdds').addEventListener('change',()=>{calcRows();});
+$('openSettings').onclick=openSettings;$('closeSettings').onclick=closeSettings;$('checkUpdates').onclick=()=>{ $('checkUpdates').disabled=true;$('updateStatus').textContent='Controllo aggiornamenti in corso…';if(window.FootballEdgeNative&&typeof FootballEdgeNative.checkUpdatesNow==='function'){try{FootballEdgeNative.checkUpdatesNow();}catch(e){$('checkUpdates').disabled=false;$('updateStatus').textContent='Impossibile avviare il controllo aggiornamenti.';}}else{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(async reg=>{if(!reg){$('updateStatus').textContent='Applicazione web non ancora installata o service worker non disponibile. Riapri Football Edge da un indirizzo HTTPS.';$('checkUpdates').disabled=false;return;}try{await reg.update();$('updateStatus').textContent='Controllo completato. Se è disponibile una nuova versione, verrà applicata al prossimo avvio.';}catch(e){$('updateStatus').textContent='Controllo aggiornamenti non riuscito: verifica la connessione.';}finally{$('checkUpdates').disabled=false;}});}else{$('updateStatus').textContent='Aggiornamento web non supportato da questo browser.';$('checkUpdates').disabled=false;}}};$('bankTicketSelect').addEventListener('change',()=>{$('bankOdds').dataset.autofill='1';prepareBankrollSelection();});$('bankStake').addEventListener('input',()=>{$('bankStake').dataset.autofill='0';});$('bankOdds').addEventListener('input',()=>{$('bankOdds').dataset.autofill='0';});$('settingsOverlay').addEventListener('click',e=>{if(e.target===$('settingsOverlay'))closeSettings();});
+$('themeSelect').onchange=()=>{preferences.theme=$('themeSelect').value;applyTheme();FEStorage.scheduleSave();};
+$('notificationsEnabled').onchange=()=>{preferences.notificationsEnabled=$('notificationsEnabled').checked;if(preferences.notificationsEnabled)requestNotificationPermission();else $('notificationStatus').textContent='Notifiche disattivate.';FEStorage.scheduleSave();};
+$('notificationMinProb').onchange=()=>{preferences.notificationMinProb=Math.max(50,Math.min(99,Number($('notificationMinProb').value)||75));FEStorage.scheduleSave();};$('notificationMinOdds').onchange=()=>{preferences.notificationMinOdds=Math.max(1,Number($('notificationMinOdds').value)||1.3);FEStorage.scheduleSave();};
+$('clearCache').onclick=clearCacheOnly;$('clearAllData').onclick=clearAllLocalData;$('exportBackup').onclick=exportBackup;$('importBackupButton').onclick=()=>$('backupFile').click();$('backupFile').onchange=()=>{const f=$('backupFile').files?.[0];if(f)importBackupFile(f);$('backupFile').value='';};
+
+$('export').onclick=()=>{if(!lastRows.length)return alert('Nessun risultato da esportare.');let head=['date','league','match','market','probability','real_odds','fair_odds','historical_expected_odds','historical_sample','edge_vs_real_or_history_pp','EV_real_only','eligible_real_odds','estimated_opportunity','reason'];let lines=[head,...lastRows.map(x=>[x.date,x.league,x.match,x.market,x.p===null?'':(x.p*100).toFixed(2),x.odds??'',x.fair?.toFixed(2)??'',x.histOdds??'',x.histN??'',x.edge!==null?(x.edge*100).toFixed(2):x.estimatedEdge!==null?(x.estimatedEdge*100).toFixed(2):'',x.ev===null?'':(x.ev*100).toFixed(2),x.pass?'YES':'NO',x.estimatedCandidate?'YES':'NO',x.reasons.join(' | ')])].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines],{type:'text/csv;charset=utf-8'}));a.download='football_edge_selezioni.csv';a.click();URL.revokeObjectURL(a.href)};
+</script><script>
+/* Football Edge 1.8.2 - salvataggio locale automatico con IndexedDB */
+(function(){
+  const DB_NAME='FootballEdgeLocalDB';
+  const DB_VERSION=2;
+  const STORE='appState';
+  let dbPromise=null;
+  let saveTimer=null;
+  let restoring=true;
+  let saveBusy=false;
+
+  function openStateDb(){
+    if(dbPromise) return dbPromise;
+    dbPromise=new Promise((resolve,reject)=>{
+      if(!window.indexedDB){reject(new Error('IndexedDB non disponibile'));return;}
+      const req=indexedDB.open(DB_NAME,DB_VERSION);
+      req.onupgradeneeded=()=>{
+        const db=req.result;
+        if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+        if(!db.objectStoreNames.contains('datasetCache')) db.createObjectStore('datasetCache');
+      };
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error||new Error('Errore apertura archivio locale'));
+    });
+    return dbPromise;
+  }
+
+  function readSnapshot(){
+    return openStateDb().then(db=>new Promise((resolve,reject)=>{
+      const tx=db.transaction(STORE,'readonly');
+      const req=tx.objectStore(STORE).get('main');
+      req.onsuccess=()=>resolve(req.result||null);
+      req.onerror=()=>reject(req.error||new Error('Errore lettura dati locali'));
+    }));
+  }
+
+  function captureSnapshot(){
+    return {
+      schema:3,
+      savedAt:new Date().toISOString(),
+      ui:{
+        dateFrom:$('dateFrom')?.value||'',
+        dateTo:$('dateTo')?.value||'',
+        league:$('league')?.value||'all',
+        minProb:$('minProb')?.value||'70',
+        minOdds:$('minOdds')?.value||'1.30',
+        stakeAmount:$('stakeAmount')?.value||'3'
+      },
+      data:{
+        fixtures:(typeof fixtures!=='undefined'?fixtures:[]),
+        results:(typeof results!=='undefined'?results:[]),
+        quoteRows:(typeof quoteRows!=='undefined'?quoteRows:[])
+      },
+      slip:(typeof slip!=='undefined'?slip:[]),
+      trackedTickets:(typeof trackedTickets!=='undefined'?trackedTickets:[]),
+      bankroll:(typeof bankroll!=='undefined'?bankroll:{initialCapital:0,weeklyRiskPct:5,weeklyPlannedBets:1}),
+      preferences:(typeof preferences!=='undefined'?preferences:{theme:'system',notificationsEnabled:false,notificationMinProb:75,notificationMinOdds:1.3,lastOutcomeDay:'',lastOutcomeFingerprint:''})
+    };
+  }
+
+  async function writeSnapshot(){
+    if(restoring||saveBusy) return;
+    saveBusy=true;
+    try{
+      const snapshot=captureSnapshot();
+      const db=await openStateDb();
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction(STORE,'readwrite');
+        tx.objectStore(STORE).put(snapshot,'main');
+        tx.oncomplete=()=>resolve();
+        tx.onerror=()=>reject(tx.error||new Error('Errore salvataggio locale'));
+        tx.onabort=()=>reject(tx.error||new Error('Salvataggio locale interrotto'));
+      });
+    }catch(err){
+      console.warn('Football Edge: salvataggio locale non riuscito',err);
+    }finally{saveBusy=false;}
+  }
+
+  function scheduleSave(){
+    if(restoring) return;
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(writeSnapshot,650);
+  }
+
+  async function restoreSnapshot(){
+    try{
+      const saved=await readSnapshot();
+      if(!saved){restoring=false;return;}
+      const ui=saved.ui||{};
+      const todayDate=localISODate();
+      if(ui.dateFrom && ui.dateFrom>=todayDate) $('dateFrom').value=ui.dateFrom;
+      if(ui.dateTo && ui.dateTo>=todayDate) $('dateTo').value=ui.dateTo;
+      if(!$('dateFrom').value || $('dateFrom').value<todayDate) $('dateFrom').value=todayDate;
+      if(!$('dateTo').value || $('dateTo').value<$('dateFrom').value) $('dateTo').value=$('dateFrom').value;
+      if($('dateTo').value>addDaysISO($('dateFrom').value,14)) $('dateTo').value=addDaysISO($('dateFrom').value,14);
+      if(ui.league && [...$('league').options].some(o=>o.value===ui.league)) $('league').value=ui.league;
+      if(ui.minProb) $('minProb').value=ui.minProb;
+      if(ui.minOdds) $('minOdds').value=ui.minOdds;
+      if(ui.stakeAmount) $('stakeAmount').value=ui.stakeAmount;
+      if(saved.data){
+        fixtures=Array.isArray(saved.data.fixtures)?saved.data.fixtures:[];
+        results=Array.isArray(saved.data.results)?saved.data.results:[];
+        quoteRows=Array.isArray(saved.data.quoteRows)?saved.data.quoteRows:[];
+      }
+      slip=Array.isArray(saved.slip)?saved.slip:[];
+      trackedTickets=Array.isArray(saved.trackedTickets)?saved.trackedTickets:[];
+      if(saved.bankroll)bankroll={initialCapital:Number(saved.bankroll.initialCapital)||0,weeklyRiskPct:Number(saved.bankroll.weeklyRiskPct??5),weeklyPlannedBets:Math.max(1,Math.min(30,Math.floor(Number(saved.bankroll.weeklyPlannedBets)||1)))};
+      if(saved.preferences)preferences={...preferences,...saved.preferences};
+      applyTheme();
+      if(fixtures.length){
+        showLoading('Ripristino dati salvati','Ricostruzione indici e analisi…',25);await yieldToUI();
+        buildResultsIndexes();buildQuoteIndex();buildHistoricalOddsIndex();
+        renderFixtures();
+        calcRows();
+        const when=saved.savedAt?new Date(saved.savedAt).toLocaleString('it-IT'):'';
+        $('apiStatus').textContent=`Dati e analisi precedenti ripristinati dal dispositivo${when?' · ultimo salvataggio '+when:''}. Premi “Scarica dati online” per aggiornare il dataset.`;
+      }else{
+        renderSlip();
+      }
+      if(typeof renderTrackingPage==='function')renderTrackingPage();syncBankrollSettlements();renderBankrollPage();
+    }catch(err){
+      console.warn('Football Edge: ripristino locale non riuscito',err);
+    }finally{
+      restoring=false;hideLoading();updateDateConstraints();renderBankrollPage();
+      scheduleSave();
+    }
+  }
+
+  // Aggancia il salvataggio ai ricalcoli e ai caricamenti dei dataset, senza alterarne la logica.
+  const originalCalcRows=calcRows;
+  calcRows=function(){
+    const result=originalCalcRows.apply(this,arguments);
+    scheduleSave();
+    return result;
+  };
+  const originalRenderSlip=renderSlip;
+  renderSlip=function(){
+    const result=originalRenderSlip.apply(this,arguments);
+    scheduleSave();
+    return result;
+  };
+  const originalLoadOnline=loadOnline;
+  loadOnline=async function(){
+    try{return await originalLoadOnline.apply(this,arguments);}
+    finally{scheduleSave();}
+  };
+
+  document.addEventListener('change',ev=>{
+    const el=ev.target;
+    if(el && (['dateFrom','dateTo','league','minProb','minOdds','stakeAmount'].includes(el.id))) scheduleSave();
+  });
+  document.addEventListener('input',ev=>{
+    if(ev.target && ['minProb','minOdds','stakeAmount'].includes(ev.target.id)) scheduleSave();
+  });
+  window.addEventListener('pagehide',()=>{clearTimeout(saveTimer);writeSnapshot();});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(saveTimer);writeSnapshot();}});
+
+  function datasetRequest(mode,key,value){return openStateDb().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction('datasetCache',mode),store=tx.objectStore('datasetCache');let req;if(mode==='readonly')req=store.get(key);else req=store.put(value,key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error||new Error('Errore cache locale'));}));}
+  async function getDataset(url){return datasetRequest('readonly',url,null);}
+  async function putDataset(url,rows){await datasetRequest('readwrite',url,{url,rows,savedAt:Date.now()});const db=await openStateDb();const tx=db.transaction('datasetCache','readwrite'),store=tx.objectStore('datasetCache');const req=store.getAll();req.onsuccess=()=>{const all=req.result||[];all.sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));all.slice(70).forEach(x=>store.delete(x.url));all.filter(x=>Date.now()-(x.savedAt||0)>45*86400000).forEach(x=>store.delete(x.url));};}
+  async function readSnapshot(){const db=await openStateDb();return new Promise((resolve,reject)=>{const req=db.transaction(STORE,'readonly').objectStore(STORE).get('main');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}
+  async function writeImportedSnapshot(snapshot){const db=await openStateDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(snapshot,'main');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+  async function clearDatasetCacheAndData(){const db=await openStateDb();await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,'datasetCache'],'readwrite'),main=tx.objectStore(STORE),cache=tx.objectStore('datasetCache'),req=main.get('main');req.onsuccess=()=>{const snap=req.result||{};snap.data={fixtures:[],results:[],quoteRows:[]};snap.savedAt=new Date().toISOString();main.put(snap,'main');cache.clear();};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+  async function clearAll(){const db=await openStateDb();await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,'datasetCache'],'readwrite');tx.objectStore(STORE).clear();tx.objectStore('datasetCache').clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+  async function importSnapshot(snapshot){const db=await openStateDb();await new Promise((resolve,reject)=>{const tx=db.transaction([STORE,'datasetCache'],'readwrite');tx.objectStore(STORE).put(snapshot,'main');tx.objectStore('datasetCache').clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+  window.FEStorage={getDataset,putDataset,readSnapshot,importSnapshot,clearDatasetCacheAndData,clearAll,scheduleSave,saveNow:writeSnapshot};
+  restoreSnapshot();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body></html>
