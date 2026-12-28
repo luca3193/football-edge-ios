@@ -1,21 +1,4 @@
-FOOTBALL EDGE 1.9.0 — iOS Safari / PWA
-
-Questo pacchetto è una Progressive Web App (PWA), non un file IPA. Non richiede Xcode né un Mac.
-
-PUBBLICAZIONE
-1. Caricare TUTTO il contenuto di questa cartella su un hosting HTTPS (ad esempio il repository GitHub Pages già utilizzato per Football Edge).
-2. Sostituire i file della versione precedente mantenendo index.html, manifest.webmanifest, sw.js, logo.png e la cartella icons nella stessa directory.
-3. Aprire l'indirizzo HTTPS con Safari su iPhone.
-4. Toccare Condividi > Aggiungi alla schermata Home > Aggiungi.
-5. Avviare Football Edge dall'icona appena creata.
-
-AGGIORNAMENTO DA 1.8.6
-- Pubblicare tutti i file del pacchetto 1.9.0, non soltanto index.html.
-- Il nome della cache del Service Worker è stato aggiornato per richiedere i nuovi file.
-- Dopo la pubblicazione, chi ha già installato la PWA può chiuderla e riaprirla; se necessario usare Impostazioni > Controlla aggiornamenti.
-
-NOTE IMPORTANTI
-- I dati sono memorizzati localmente nel browser/PWA dell'iPhone e non si sincronizzano automaticamente con Android.
-- Le notifiche non sono garantite su ogni configurazione iOS: le notifiche push web richiedono iOS/iPadOS compatibile, PWA aggiunta alla schermata Home e un servizio push HTTPS con backend. Questo pacchetto non aggiunge un backend push.
-- Per installare la PWA serve HTTPS; non aprire index.html come file locale.
-- Football Edge fornisce stime statistiche, non garanzie di risultato. Gioca responsabilmente.
+Football Edge iOS/PWA 1.10.1
+Pubblicare il contenuto di questo archivio nella radice del repository GitHub Pages già utilizzato.
+L’aggiornamento usa un Service Worker aggiornato e un controllo rete per le pagine HTML.
+La vista desktop su iPhone si attiva da Impostazioni > Visualizzazione su iPhone e iPad.
