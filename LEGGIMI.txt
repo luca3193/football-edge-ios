@@ -1,10 +1,21 @@
-Football Edge iOS/PWA 1.10.2
+Football Edge iOS/PWA 1.10.3
 
-Pubblicare il contenuto di questo archivio nella radice del repository GitHub Pages già utilizzato.
+Pubblicazione su GitHub Pages
+- Carica il contenuto di questo archivio nella radice del repository football-edge-ios.
+- Esegui Commit su main. Non serve creare tag o Release.
+- Mantieni attivo GitHub Pages su main / (root).
 
-Novità 1.10.2:
-- Modulo Suggerimenti e contatti tramite Formspree: invio senza account GitHub; nome ed email facoltativi.
-- Spiegazione del limite settimanale del Bankroll tramite pulsante (?).
-- Service Worker e manifest aggiornati alla versione 1.10.2 per rinnovare la cache.
+Novità 1.10.3:
+- Promemoria di installazione più chiaro per Safari su iPhone e iPad, con guida illustrata tramite pannello.
+- Pulsante rapido nell'intestazione per alternare vista mobile e vista desktop larga.
+- La preferenza della vista resta salvata localmente.
+- Service Worker e manifest aggiornati alla versione 1.10.3 per rinnovare la cache.
 
-Il modulo invia i dati a Formspree. L'endpoint è pubblico nel codice client e non contiene credenziali private. Non inviare dati sensibili.
+Installazione iPhone/iPad:
+- Apri il sito da Safari.
+- Tocca Condividi, poi Aggiungi alla schermata Home.
+- Apri Football Edge dall'icona aggiunta per usare la modalità app.
+
+Note:
+- Safari non consente a un sito di aprire autonomamente il menu nativo di installazione.
+- Il pulsante PC/MOB cambia la larghezza di visualizzazione del sito; non modifica lo User-Agent di Safari.
