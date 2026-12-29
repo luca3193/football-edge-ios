@@ -1,4 +1,9 @@
-Football Edge iOS/PWA 1.10.5
+Football Edge iOS/PWA 1.11.1
+
+Correzione 1.11.1:
+- I campi CSV vuoti vengono trattati come dati mancanti, non come valori zero.
+- Il modello usa i gol reali quando gli xG non sono disponibili nella fonte.
+
 
 Pubblicazione su GitHub Pages
 - Carica il contenuto di questo archivio nella radice del repository football-edge-ios.
